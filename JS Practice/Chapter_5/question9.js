@@ -1,0 +1,1 @@
+//Pattern: Print triangle using *

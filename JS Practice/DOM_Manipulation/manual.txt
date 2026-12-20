@@ -1,0 +1,161 @@
+:::::::Thing to study:::::::
+
+//dom manipulation
+//html sa element select karna
+//text badalna
+//html badalna
+//css badalna
+//event listenerers add karna
+
+
+:::::::selecting elements: getElementById,getElementByClassName,querySelector,querySelectorAll:::::::
+
+- getElementById("title") finds the element with id="title". It returns one element or null. Pass the ID without #.
+  const title = document.getElementById("title");
+
+- getElementsByClassName("card") finds every element with class="card". The method name uses Elements (plural). Pass the class name without .. It returns a live HTMLCollection, so it updates when matching elements are added or removed.It gives us similar result as of array but not array.
+  const cards = document.getElementsByClassName("card");
+
+- querySelector(".card") finds the first element that matches a CSS selector. It returns one element or null. You can use #title for an ID, .card for a class, or button for a tag.
+  const firstCard = document.querySelector(".card");
+
+- querySelectorAll(".card") finds all elements that match a CSS selector. It returns a static NodeList, so later DOM changes don’t update which elements are in the list. You can loop over it with forEach(). If nothing matches, the list is empty.
+  const allCards = document.querySelectorAll(".card");
+  allCards.forEach(card => console.log(card.textContent));
+  
+
+
+
+InnerHtml,InnerText,TextContent
+
+
+- innerText reads text as it appears on the page. Use it when you want the text a user can see.
+
+- innerHTML reads or sets the HTML inside an element. Use it to insert trusted markup, like el.innerHTML = "<strong>Hello</strong>".
+
+- textContent reads all text inside an element, including hidden text, or replaces its contents with plain text. Use it to display user input safely, like el.textContent = userInput.
+
+
+
+
+Attributes and Attribute manipulation 
+
+
+- Attribute: Extra information on an HTML element, such as href, src, id, or class.
+  Example: <a href="/home">Home</a> has an href attribute with the value "/home".
+
+- Attribute manipulation: Using JavaScript to read, add, change, or remove an element's attributes.
+
+- getAttribute(name): Reads an attribute's value. It returns null if the attribute is missing.
+  Example: link.getAttribute("href"); // Returns "/home"
+
+- setAttribute(name, value): Adds an attribute or updates it if it already exists.
+  Example: link.setAttribute("href", "/about"); // Changes the link destination
+
+- removeAttribute(name): Removes an attribute from the element.
+  Example: link.removeAttribute("href"); // Removes the link destination
+
+
+
+console.log and console.dir
+
+- console.log(value): Prints a message or value to the console. Use it to check variables or see what your code outputs.
+  Example: console.log(element); // In browser DevTools, usually shows the element as HTML
+
+- console.dir(value): Shows an expandable list of an object's properties. Use it to inspect a DOM element as a JavaScript object.
+  Example: console.dir(element); // Shows properties like id, className, and children
+
+- Difference: For a DOM element, console.log() usually shows its HTML, while console.dir() shows its JavaScript properties.
+
+
+
+
+Dynamic DOM manipulation means using JavaScript to change a webpage after it loads, such as adding or removing elements.
+
+- document.createElement("li"): Creates a new <li> element in memory. It appears on the page once you insert it.
+  Example: const item = document.createElement("li");
+
+- parent.appendChild(child): Adds a child at the end of the parent.
+  Example: list.appendChild(item); // Adds item to the end of the list
+
+- parent.prepend(child): Adds a child at the beginning of the parent.
+  Example: list.prepend(item); // Puts item at the beginning of the list
+
+- parent.removeChild(child): Removes a direct child from the parent.
+  Example: list.removeChild(item); // Removes item from the list
+
+Note: If the element is already on the page, appendChild() and prepend() move it.
+
+
+
+Style updates in the DOM
+
+- element.style: Sets inline CSS on an element. Use it for values that change in JavaScript, like a progress bar's width.
+  Example: element.style.width = "50%";
+  Example: element.style.backgroundColor = "blue"; // CSS background-color becomes backgroundColor
+
+- element.classList: Manages an element's CSS classes. Use it to apply styles already defined in your CSS. Pass class names without a dot.
+
+  add("active"): Adds the class.
+  Example: element.classList.add("active");
+
+  remove("active"): Removes the class.
+  Example: element.classList.remove("active");
+
+  toggle("active"): Adds the class if absent or removes it if present.
+  Example: element.classList.toggle("active");
+
+  toggle("active", condition): Adds the class when the condition is true and removes it when false.
+  Example: element.classList.toggle("active", isOpen);
+
+  contains("active"): Returns true if the element has the class.
+  Example: element.classList.contains("active");
+
+  replace("old", "new"): Replaces an existing class with another.
+  Example: element.classList.replace("light", "dark");
+
+- getComputedStyle(element): Reads the CSS values the browser applies, including styles from stylesheets.
+  Example: console.log(getComputedStyle(element).backgroundColor);
+
+
+
+Question: What is the DOM, and how does it represent the structure of an HTML document?
+
+Answer: The DOM (Document Object Model) is the browser’s representation of a web page as a tree of objects called nodes. The document is at the top of the tree. HTML elements become element nodes, and the text inside them becomes text nodes. Nesting in HTML determines the parent-child relationships in the tree.
+
+For example, if <body> contains <p>Hello</p>, the <p> element is a child of <body>, and Hello is a text node inside <p>.
+
+JavaScript uses the DOM to read and change the page, such as updating the paragraph’s text when a user clicks a button.
+
+
+Question: What are the main types of nodes in an HTML DOM tree?
+
+Answer:
+1. Document node - The root of the DOM tree. In JavaScript, it is represented by document.
+2. Document type node - Represents the doctype declaration, such as <!DOCTYPE html>.
+3. Element node - Represents an HTML element, such as <p> or <div>.
+4. Text node - Represents text, including whitespace.
+5. Comment node - Represents an HTML comment, such as <!-- A note -->.
+
+Attributes also have their own node type. They belong to an element and are accessed through its attributes property.
+
+Example
+In <p id="intro">Hello</p>, <p> is an element node, Hello is its text child, and id="intro" is its attribute.
+
+
+
+Question: What is the difference between an element node and a text node in the DOM?
+
+Answer: An element node represents an HTML element, such as <p>, <div>, or <strong>.
+It can have attributes and contain other nodes.
+
+A text node represents text, including spaces and line breaks.
+It cannot have attributes or child nodes.
+
+Example:
+<p>Hello <strong>world</strong></p>
+
+- <p> is an element node.
+- "Hello " is a text node inside <p>.
+- <strong> is an element node inside <p>.
+- "world" is a text node inside <strong>.

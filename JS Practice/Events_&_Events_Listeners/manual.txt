@@ -1,0 +1,186 @@
+:::::::Thing to study:::::::
+
+//Event Binding:addEventListener,removeEventListener
+//Common Events:click, input, change, submit, mouseover, keyup
+//Event object: target, type, preventDefault
+//Event bubbling and capturing
+//Event delegation
+
+
+
+Question: What are events and event listeners in JavaScript?
+
+Answer:
+An event is something that happens on a web page, such as a button click,a key press, or the page finishing loading.
+->event matlab hota hai action hua koi....
+
+An event listener is a function registered to run when a specific event occurs. You can register one using addEventListener().
+->event listener ka matlab hai aapne koi action ka reaction diya.....
+
+Example
+HTML:
+<button id="myButton">Click me</button>
+
+JavaScript:
+const button = document.getElementById("myButton");
+
+button.addEventListener("click", function () {
+  console.log("Button clicked!");
+});
+
+Here, "click" is the event type. The function is the event listener.
+When the button is clicked, the listener runs and prints a message in the console.
+
+
+
+Question: How do event binding, common events, the event object, event propagation, and event delegation work in JavaScript?
+
+Answer:
+1. Event binding
+
+addEventListener() registers a function to run when an event occurs.
+removeEventListener() removes a registered function. Use the same event type, function reference, and capture setting when removing it.
+
+const button = document.querySelector("#save");
+
+function handleClick() {
+  console.log("Button clicked");
+}
+
+button.addEventListener("click", handleClick);
+
+// Run this later when the listener is no longer needed.
+button.removeEventListener("click", handleClick);
+
+
+2. Common events
+
+- click     Occurs when an element is clicked.
+- input     Occurs as the user edits a field, such as while typing.
+- change    Occurs when the user commits a new value. In a text field, this usually happens when the field loses focus.
+- submit    Occurs on a form when the user submits it.
+- mouseover Occurs when the mouse pointer enters an element or one of its descendants.
+- keyup     Occurs when the user releases a key.
+
+
+3. Event object
+
+The browser passes an event object to the listener.
+
+- event.target is the element where the event originated in these examples.
+- event.type is the event name, such as "click" or "submit".
+- event.preventDefault() cancels the browser's default action for a cancelable event. For example, it can prevent a form from submitting.
+
+const form = document.querySelector("#signup");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  console.log(event.type);   // "submit"
+  console.log(event.target); // The form element
+});
+
+
+4. Event bubbling and capturing
+
+When you click a button inside a div, the click travels through the DOM in three phases.
+
+- Capturing phase - The event travels down through the button's ancestors.
+- Target phase - The event reaches the button itself.
+- Bubbling phase - The event travels back up through its ancestors.
+
+const parent = document.querySelector("#container");
+
+parent.addEventListener("click", function () {
+  console.log("Parent during capturing");
+}, { capture: true });
+
+parent.addEventListener("click", function () {
+  console.log("Parent during bubbling");
+});
+
+If you click a button inside #container, the capture listener runs before the button's listeners, and the bubble listener runs afterward.
+
+
+5. Event delegation
+
+Event delegation uses one listener on a parent to handle events from its children. It works for children added after the listener is registered, as long as the event bubbles to the parent.
+
+const list = document.querySelector("#items");
+
+list.addEventListener("click", function (event) {
+  const item = event.target.closest("li");
+
+  if (item && list.contains(item)) {
+    console.log("Clicked item:", item.textContent);
+  }
+});
+
+closest("li") finds the list item even if you click an element inside it, such as a <span>. Here, event.target is what you clicked, and
+event.currentTarget is the list where the listener is registered.
+
+
+
+
+HTML Forms and event.preventDefault()
+
+- A <form> groups inputs and lets the user submit their values. The action attribute tells the browser where to send the data. The method attribute controls how it sends the data, usually GET or POST.
+
+- Give each input a name. The browser uses that name as the key when submitting the form. JavaScript's FormData uses the same names to read the values.
+
+- The submit event fires on the form when the user submits it, such as by clicking a submit button or pressing Enter in a text field. Listen on the form so your code handles both.
+
+- event.preventDefault() cancels the browser's default action for the event. In a submit handler, it stops the browser from submitting the form and navigating to the destination. Your JavaScript can then read the inputs, update the page, or send the data using fetch().
+
+Example:
+
+<form id="signup">
+  <label>Name <input name="username" required></label>
+  <button type="submit">Sign up</button>
+</form>
+<p id="message"></p>
+
+<script>
+  const form = document.getElementById("signup");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const username = data.get("username");
+
+    message.textContent = `Hello, ${username}!`;
+  });
+</script>
+
+- The required attribute runs before the submit handler. If the name field is empty, the browser shows a validation message and the handler doesn't run.
+- This example displays a greeting on the current page. To send the data while staying on the page, call fetch() inside the handler.
+
+
+
+- mouseover: Fires when the mouse pointer moves onto an element or one of its children.
+  Use: Show a hint when the pointer moves over an element.
+  Example: card.addEventListener("mouseover", () => console.log("Pointer over card"));
+
+- keyup: Fires when a keyboard key is released.
+  Use: Run an action when the user releases a specific key.
+  Example: input.addEventListener("keyup", event => {
+    if (event.key === "Enter") console.log("Enter released");
+  });
+
+- Difference: mouseover tracks pointer movement. keyup tracks key releases.
+
+- Tip: Use mouseenter if you only care when the pointer enters the card from outside. Use the input event to track text changes, including paste.
+
+
+- mousemove: Fires repeatedly while the mouse pointer moves over an element.
+  Use: Track the pointer's position, for example when drawing on a canvas.
+
+  Example:
+  document.addEventListener("mousemove", (event) => {
+    console.log(event.clientX, event.clientY);
+  });
+
+- clientX and clientY: The pointer's horizontal and vertical position in pixels, measured from the top-left corner of the browser's visible page area.
+
+- Difference: mouseover fires when the pointer enters an element or one of its children. mousemove keeps firing as the pointer moves within that area.

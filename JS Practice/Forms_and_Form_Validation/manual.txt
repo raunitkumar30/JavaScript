@@ -1,0 +1,218 @@
+:::::::Thing to study:::::::
+
+//Reading values from input, textarea, select
+//Prevent default submission   
+//Inline and JS-based validation   
+//Showing error messages conditionally   
+//Pattern attribute vs custom regex
+
+
+Forms and Form Validation
+
+- Reading values from input, textarea, and select
+  Use .value to read the current value. For a <select>, it gives you the selected option's value.
+  Example:
+    const name = document.querySelector("#name").value.trim();
+    const about = document.querySelector("#about").value;
+    const gender = document.querySelector("#gender").value;
+  Read these inside the submit handler to get the latest values.
+
+
+
+
+- Preventing default submission
+  event.preventDefault() stops the browser from submitting the form and navigating away. Use it when JavaScript will handle the submission.
+  Example:
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      // Read and validate the form values here.
+    });
+
+
+
+
+- HTML validation and JavaScript validation
+  HTML validation uses attributes like required, minlength, and type="email".
+  Example: <input type="text" required minlength="3">
+  JavaScript validation lets you write custom rules, like checking whether two passwords match or counting characters after trimming spaces.
+  If a field fails HTML validation, the browser blocks submission before your submit handler runs.
+
+
+
+- Showing error messages conditionally
+  Check the value, show the message when it's invalid, and hide it when it's valid.
+  Example:
+    if (nm.value.trim().length <= 2) {
+      error.style.display = "block";
+    } else {
+      error.style.display = "none";
+    }
+  "Al" shows the error. "Alex" hides it.
+
+
+
+- pattern attribute vs custom regex
+  Both can check whether text follows a format. This example requires exactly four digits.
+  HTML pattern: <input type="text" pattern="[0-9]{4}" required>
+  The browser checks the whole value and shows its own validation message. Add required if the field must also reject empty values.
+  JavaScript regex: const isValid = /^[0-9]{4}$/.test(code);
+  .test() returns true or false. ^ and $ mark the start and end of the value. Use the result to show your own message.
+
+
+
+- Inline HTML validation (required, minlength, pattern) and browser JavaScript validation both run in the browser. They give users quick feedback. The server can still receive data that never went through those checks.
+
+- Backend validation runs on the server. The backend must check every incoming request before using or saving the data. If a backend check is missing or incorrect, invalid data can get through.
+
+- Database constraints enforce rules when data is saved. For example, NOT NULL rejects missing values, and UNIQUE rejects duplicates. The database only enforces the rules you define.
+
+- Defense in depth means using these layers together. The browser gives feedback, the backend decides whether to accept the request, and the database protects the data it stores.
+
+Example: For a signup form, use required in HTML for quick feedback, check for empty or whitespace-only input in the backend, and use UNIQUE in the database to prevent duplicate email addresses.
+
+
+
+1. What is regex?
+
+A regular expression (regex) is a pattern for matching text. Use it to check a
+form value, find parts of a string, replace text, or split text.
+
+  const regex = /^[0-9]{4}$/;
+  regex.test("1234"); // true
+  regex.test("12ab"); // false
+  regex.test("12345"); // false
+
+
+2. How to create a regex
+
+- Regex literal: Use /pattern/flags when you know the pattern in advance.
+  const regex = /\d+/g;
+
+- RegExp constructor: Use it when the pattern is built at runtime.
+  const regex = new RegExp("\\d+", "g");
+
+  A JavaScript string needs a double backslash here so the regex receives \d.
+
+
+3. Characters and character sets
+
+- a         Matches the letter a.
+- [abc]     Matches one character from a, b, or c.
+- [a-z]     Matches one lowercase English letter.
+- [0-9]     Matches one digit.
+- [^0-9]    Matches one character outside the digit range.
+- \d        Matches one digit. Same as [0-9] in JavaScript.
+- \w        Matches an ASCII letter, digit, or underscore in ordinary use.
+- \s        Matches whitespace, such as a space, tab, or newline.
+- .         Matches almost any single character. It skips line breaks by default.
+- \.        Matches a literal dot.
+
+Example:
+  /a.b/.test("a-b");  // true, because . can match the hyphen
+  /a\.b/.test("a-b"); // false, because \. requires a dot
+
+
+4. How many times to match
+
+- x?        Zero or one x.
+- x*        Zero or more x characters.
+- x+        One or more x characters.
+- x{3}      Exactly three x characters.
+- x{2,}     At least two x characters.
+- x{2,5}    Between two and five x characters.
+
+A quantifier applies to the item immediately before it.
+
+  /ab+/.test("abbb"); // true, + repeats b
+  /(ab)+/             // + repeats the whole ab group
+
+Quantifiers are greedy by default, meaning they match as much as possible.
+Add ? after a quantifier to match as little as possible.
+
+  "<b>Hello</b>".match(/<.*>/)[0];  // "<b>Hello</b>"
+  "<b>Hello</b>".match(/<.*?>/)[0]; // "<b>"
+
+
+5. Where to match
+
+- ^         Start of the string.
+- $         End of the string.
+- \b        Word boundary, such as between a letter and a space.
+
+  /\d{4}/.test("ID 1234-A");   // true, finds four digits somewhere
+  /^\d{4}$/.test("ID 1234-A"); // false, checks the whole value
+  /\bcat\b/.test("a cat");     // true
+  /\bcat\b/.test("catalog");   // false
+
+For form validation, ^ and $ are useful when the whole value must follow
+the pattern.
+
+
+6. Groups and alternatives
+
+- (abc)       Groups text and captures the matched part for later use.
+- (?:abc)     Groups text without capturing it.
+- cat|dog     Matches either cat or dog.
+
+  /^(?:yes|no)$/i.test("YES"); // true
+
+  const result = "Price: 250".match(/Price: (\d+)/);
+  result[0]; // "Price: 250", the full match
+  result[1]; // "250", the first captured group
+
+
+7. Common flags
+
+- i    Ignore case. /hello/i matches "HELLO".
+- g    Find all matches when used with match() or replace().
+- m    Make ^ and $ also work at the start and end of individual lines.
+- s    Let . match line breaks too.
+- u    Enable Unicode-aware syntax, such as /\p{L}/u for Unicode letters.
+
+Avoid g on a regex you reuse with test() for validation. test() advances
+the search position on global regexes, which can give surprising results
+when you call it repeatedly.
+
+
+8. Common JavaScript methods
+
+  /^\d{4}$/.test("1234");                 // true
+  "A12 B34".match(/\d+/g);                 // ["12", "34"]
+  "One   two".replace(/\s+/g, " ");        // "One two"
+  "apple, banana; mango".split(/[,;]\s*/); // ["apple", "banana", "mango"]
+
+- test() answers whether there is a match.
+- match() gets matching text. It returns null when there is no match.
+- replace() replaces matching text with a new value.
+- split() uses the regex as a separator and returns an array.
+
+
+9. HTML pattern vs JavaScript regex
+
+HTML:
+  <input type="text" inputmode="numeric" pattern="[0-9]{4}" required>
+
+  The browser checks the whole value. You write the pattern without
+  surrounding slashes. required rejects an empty value. inputmode="numeric"
+  suggests a numeric keyboard on mobile.
+
+JavaScript:
+  const isValid = /^[0-9]{4}$/.test(code.value);
+
+  test() gives you a boolean. Use it to decide whether to show your own
+  error message. For data sent to a server, validate on the backend too.
+
+
+10. Practice example
+
+  const usernamePattern = /^[A-Za-z][A-Za-z0-9_]{2,14}$/;
+
+  Rules:
+  - [A-Za-z] means the first character must be an English letter.
+  - [A-Za-z0-9_]{2,14} means 2 to 14 more letters, digits, or underscores.
+  - ^ and $ make the rule apply to the whole username.
+  - Total length is 3 to 15 characters.
+
+  usernamePattern.test("dev_21"); // true
+  usernamePattern.test("1dev");   // false
+  usernamePattern.test("ab");     // false

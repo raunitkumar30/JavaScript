@@ -1,0 +1,11 @@
+body{
+    margin: 30px;
+    background-color: rgb(109, 109, 109);
+}
+small{
+    color: red;
+}
+
+#hide{
+    display:none;
+}

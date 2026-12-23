@@ -1,0 +1,92 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #0f1117;
+  color: #f1f5f9;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(100% - 2rem, 26rem);
+  margin: 3rem auto;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #191d27;
+  border: 1px solid #343b4c;
+  border-radius: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+button {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+input {
+  background: #11151e;
+  color: inherit;
+  border: 1px solid #667085;
+}
+
+button {
+  background: #a5b4fc;
+  color: #171d38;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #c7d2fe;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+input[aria-invalid="true"] {
+  border-color: #fda4af;
+}
+
+.error,
+#form-message {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.error {
+  color: #fda4af;
+}
+
+#form-message {
+  color: #86efac;
+}

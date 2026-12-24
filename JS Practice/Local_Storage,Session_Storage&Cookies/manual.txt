@@ -1,0 +1,175 @@
+:::::::Thing to study:::::::
+
+
+//localStorage API: setItem, getItem, removeItem, clearsessionStorage API   
+//Storing/retrieving strings vs JSON   
+//Basic cookie structure (manual key=value;path=/ format)   
+//Why only strings work in localStorage   
+//Cookies need manual encoding/expiration handling
+
+
+// localStorage -> aapke browser ke andar data store karna jo ki browser band hone par bhi delete nahi hoga
+
+
+// sessionstorage -> ye aapka data temporarily store karta hai matlab ki tab band hua aur data gaya
+
+// cookies -> ye bhi data store karta hai and aapka data browser ke cookies naam ki property mein save hota hai and ye cookie concept kam data ya light data ke liye hota hai
+
+
+
+JavaScript Browser Storage
+
+1. localStorage
+
+   localStorage stores data in the browser that persists even after
+   refreshing the page or closing and reopening the browser.
+
+   - setItem(): Stores or updates a key-value pair.
+     localStorage.setItem("name", "Raunit");
+
+   - getItem(): Retrieves the value of a key.
+     console.log(localStorage.getItem("name")); // Raunit
+     Returns null if the key does not exist.
+
+   - removeItem(): Removes a specific key-value pair.
+     localStorage.removeItem("name");
+
+   - clear(): Removes all localStorage data for the current origin.
+     localStorage.clear();
+
+   Real use: Saving themes, preferences and to-do lists.
+
+
+2. sessionStorage
+
+   sessionStorage stores data for the current browser tab.
+   Data survives page refreshes but normally disappears when
+   the tab is closed.
+
+   It uses the same methods as localStorage.
+
+   sessionStorage.setItem("name", "Raunit");
+   sessionStorage.getItem("name");
+   sessionStorage.removeItem("name");
+   sessionStorage.clear();
+
+   Real use: Temporary form data and multi-step forms.
+
+
+3. Storing and Retrieving Strings vs JSON
+
+   Strings can be stored directly.
+
+   localStorage.setItem("name", "Raunit");
+   let name = localStorage.getItem("name");
+
+   Objects and arrays should be converted into JSON strings
+   before storing them.
+
+   let user = {
+       name: "Raunit",
+       age: 21
+   };
+
+   // Convert object into string and store
+   localStorage.setItem("user", JSON.stringify(user));
+
+   // Retrieve string and convert back into object
+   let data = JSON.parse(localStorage.getItem("user"));
+
+   console.log(data.name); // Raunit
+
+   - JSON.stringify(): Converts a JavaScript value into a JSON string.
+   - JSON.parse(): Converts a JSON string back into a JavaScript value.
+
+
+4. Why Only Strings Work in localStorage
+
+   The Web Storage API stores both keys and values as strings.
+   Other data types are automatically converted into strings.
+
+   localStorage.setItem("age", 21);
+
+   let age = localStorage.getItem("age");
+
+   console.log(age);        // "21"
+   console.log(typeof age); // string
+
+   Convert it back using Number().
+
+   let actualAge = Number(age);
+
+   Directly storing an object usually results in "[object Object]".
+   Therefore, use JSON.stringify() and JSON.parse().
+
+
+5. Cookies
+
+   Cookies are small pieces of data stored by the browser.
+   They can be automatically sent to the server with matching
+   HTTP requests.
+
+   Basic Syntax:
+   document.cookie = "key=value; path=/";
+
+   Create a cookie:
+   document.cookie = "name=Raunit; path=/";
+
+   Read cookies:
+   console.log(document.cookie);
+
+   Update a cookie:
+   document.cookie = "name=Rahul; path=/";
+
+   Delete a cookie:
+   document.cookie = "name=; max-age=0; path=/";
+
+   Cookie attributes:
+   - path=/    Makes the cookie available across the site's paths.
+   - max-age   Sets the lifetime in seconds.
+   - expires   Sets a specific expiration date.
+   - Secure    Restricts transmission to secure connections.
+   - SameSite  Controls when cookies are sent across sites.
+   - HttpOnly  Prevents JavaScript access. Set by the server.
+
+
+6. Cookie Encoding and Expiration
+
+   Cookie values containing spaces or special characters should
+   be encoded to avoid formatting problems.
+
+   - encodeURIComponent(): Encodes special characters.
+   - decodeURIComponent(): Decodes an encoded value.
+
+   Example:
+   let name = "Raunit Kumar";
+
+   document.cookie =
+       `name=${encodeURIComponent(name)}; max-age=86400; path=/`;
+
+   // 86400 seconds = 1 day
+
+   console.log(decodeURIComponent("Raunit%20Kumar"));
+   // Raunit Kumar
+
+   Without max-age or expires, a cookie is a session cookie.
+   The browser manages its lifetime based on the browsing session.
+
+
+7. Quick Differences
+
+   localStorage:
+   - Persistent storage.
+   - Shared across same-origin tabs.
+   - Not automatically sent to the server.
+
+   sessionStorage:
+   - Temporary, tab-specific storage.
+   - Survives page refreshes.
+   - Not automatically sent to the server.
+
+   Cookies:
+   - Configurable expiration.
+   - Automatically sent with matching HTTP requests.
+   - Typically limited to around 4 KB per cookie.
+   - Commonly used for server-managed login sessions.

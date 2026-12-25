@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Remainder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="workspace">
+
+        <!-- Left Action Buttons -->
+        <aside class="action-rail" aria-label="Card controls">
+
+            <button id="add-note" class="icon-btn" type="button"
+                title="Add new call" aria-label="Add new call">
+                +
+            </button>
+
+            <button id="up-btn" class="icon-btn" type="button"
+                title="Previous card" aria-label="Previous card">
+                ↑
+            </button>
+
+            <button id="down-btn" class="icon-btn" type="button"
+                title="Next card" aria-label="Next card">
+                ↓
+            </button>
+
+        </aside>
+
+
+        <!-- Center Card Stack -->
+        <section id="stack" aria-label="Call reminders">
+
+            <!-- Card 1 -->
+            <article class="card" data-category="emergency">
+
+                <img class="avatar"
+                    src="https://i.pravatar.cc/150?img=12"
+                    alt="Aarav Sharma">
+
+                <h3>Aarav Sharma</h3>
+
+                <div class="card-details">
+
+                    <div class="info-row">
+                        <span>Home town</span>
+                        <p class="hometown">Mumbai, India</p>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Bookings</span>
+                        <p class="purpose">Appointment</p>
+                    </div>
+
+                </div>
+
+                <div class="card-actions">
+
+                    <button class="call-btn" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                            19.79 19.79 0 0 1-8.63-3.07
+                            19.5 19.5 0 0 1-6-6
+                            19.79 19.79 0 0 1-3.07-8.67
+                            A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72
+                            c.13.96.36 1.9.69 2.81
+                            a2 2 0 0 1-.45 2.11L8.09 9.91
+                            a16 16 0 0 0 6 6l1.27-1.27
+                            a2 2 0 0 1 2.11-.45
+                            c.91.33 1.85.56 2.81.69
+                            A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Call
+                    </button>
+
+                    <button class="message-btn" type="button">
+                        Message
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- Card 2 -->
+            <article class="card" data-category="important">
+
+                <img class="avatar"
+                    src="https://i.pravatar.cc/150?img=47"
+                    alt="Ananya Singh">
+
+                <h3>Ananya Singh</h3>
+
+                <div class="card-details">
+
+                    <div class="info-row">
+                        <span>Home town</span>
+                        <p class="hometown">Delhi, India</p>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Bookings</span>
+                        <p class="purpose">Project discussion</p>
+                    </div>
+
+                </div>
+
+                <div class="card-actions">
+                    <button class="call-btn" type="button">Call</button>
+                    <button class="message-btn" type="button">Message</button>
+                </div>
+
+            </article>
+
+
+            <!-- Card 3 -->
+            <article class="card" data-category="urgent">
+
+                <img class="avatar"
+                    src="https://i.pravatar.cc/150?img=11"
+                    alt="Rohan Verma">
+
+                <h3>Rohan Verma</h3>
+
+                <div class="card-details">
+
+                    <div class="info-row">
+                        <span>Home town</span>
+                        <p class="hometown">Pune, India</p>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Bookings</span>
+                        <p class="purpose">Follow-up meeting</p>
+                    </div>
+
+                </div>
+
+                <div class="card-actions">
+                    <button class="call-btn" type="button">Call</button>
+                    <button class="message-btn" type="button">Message</button>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Right Priority Filters -->
+        <aside class="priority-dots" aria-label="Filter by priority">
+
+            <button type="button" class="dot emergency"
+                data-category="emergency"
+                title="Emergency" aria-label="Emergency">
+            </button>
+
+            <button type="button" class="dot important"
+                data-category="important"
+                title="Important" aria-label="Important">
+            </button>
+
+            <button type="button" class="dot urgent"
+                data-category="urgent"
+                title="Urgent" aria-label="Urgent">
+            </button>
+
+            <button type="button" class="dot no-rush"
+                data-category="no-rush"
+                title="No Rush" aria-label="No Rush">
+            </button>
+
+        </aside>
+
+    </main>
+
+
+    <!-- New Call Modal -->
+    <div id="form-modal" class="hidden"
+        role="dialog" aria-modal="true"
+        aria-labelledby="form-title">
+
+        <form id="call-form" autocomplete="off">
+
+            <h2 id="form-title">New Call</h2>
+
+            <!-- Image URL -->
+            <div class="form-group">
+                <label for="image-url">Image URL</label>
+
+                <input type="url"
+                    id="image-url"
+                    name="imageUrl"
+                    placeholder="https://example.com/photo.jpg"
+                    required>
+            </div>
+
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="full-name">Full Name</label>
+
+                <input type="text"
+                    id="full-name"
+                    name="fullName"
+                    placeholder="Enter full name"
+                    required>
+            </div>
+
+            <!-- Home Town -->
+            <div class="form-group">
+                <label for="home-town">Home Town</label>
+
+                <input type="text"
+                    id="home-town"
+                    name="homeTown"
+                    placeholder="Enter home town"
+                    required>
+            </div>
+
+            <!-- Purpose -->
+            <div class="form-group">
+                <label for="purpose">Purpose</label>
+
+                <input type="text"
+                    id="purpose"
+                    name="purpose"
+                    placeholder="e.g., Quick appointment note"
+                    required>
+            </div>
+
+            <!-- Category Selection -->
+            <fieldset class="category-group">
+
+                <legend>Category</legend>
+
+                <div class="categories">
+
+                    <label class="category emergency">
+                        <input type="radio" name="category"
+                            value="emergency" required>
+                        <span>Emergency</span>
+                    </label>
+
+                    <label class="category important">
+                        <input type="radio" name="category"
+                            value="important">
+                        <span>Important</span>
+                    </label>
+
+                    <label class="category urgent">
+                        <input type="radio" name="category"
+                            value="urgent">
+                        <span>Urgent</span>
+                    </label>
+
+                    <label class="category no-rush">
+                        <input type="radio" name="category"
+                            value="no-rush">
+                        <span>No Rush</span>
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            <!-- Form Buttons -->
+            <div class="form-actions">
+
+                <button type="submit" id="create-note">
+                    Create Note
+                </button>
+
+                <button type="button" id="close-form">
+                    Close
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

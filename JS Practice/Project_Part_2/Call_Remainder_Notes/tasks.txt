@@ -1,0 +1,50 @@
+JavaScript functionality checklist
+Implement these one by one in the following order.
+1. Modal handling
+- [Done] Open the form when clicking #add-note.
+- [Done] Close the form when clicking #close-form.
+- [Done] Toggle the .hidden class using classList.
+- [Done] Close the modal when pressing Escape.
+2. Form handling and validation
+- [Done] Prevent default form submission.
+- [Done] Read all input values.
+- [Done] Get the selected category.
+- [Done] Validate empty fields using .trim().
+- [Done] Validate the image URL.
+- [Done] Display appropriate error messages.
+3. Data management
+- [Done] Create an object containing the submitted details.
+- [Done] Generate a unique ID for each note.
+- [Done] Store all note objects inside an array.
+- [Done] Add newly created notes to the beginning of the array.
+4. Dynamic card creation
+- [Done] Create card elements using document.createElement().
+- [Done] Insert the avatar, name, home town and purpose.
+- [Done] Assign the appropriate CSS classes.
+- [Done] Assign the data-category attribute.
+- [Done] Add the card to #stack.
+- [Done] Reset and close the form after successful creation.
+5. Card navigation
+- [Done] Up button moves the first card to the bottom.
+- [Done] Down button moves the last card to the top.
+- [Done] Handle cases where zero or one card exists.
+- [Done] Maintain continuous circular navigation.
+6. Priority filtering
+- [Done] Detect which priority dot was clicked.
+- [Done] Get its category using dataset.
+- [Done] Filter cards based on the selected category.
+- [Done] Highlight the selected dot using .active.
+- [Done] Clicking the same dot again displays all cards.
+- [Done] Display an empty message when no matching cards exist.
+7. LocalStorage integration
+- [Done] Save the notes array using JSON.stringify().
+- [Done] Retrieve stored notes using JSON.parse().
+- [Done] Restore cards after refreshing the page.
+- [ ] Update localStorage whenever notes change.
+8. Additional features (optional)
+- [ ] Delete a card.
+- [ ] Edit an existing card.
+- [ ] Add a phone number field for Call and Message functionality.
+- [ ] Add a fallback avatar for broken image URLs.
+- [ ] Add keyboard navigation.
+- [ ] Add card transition animations.

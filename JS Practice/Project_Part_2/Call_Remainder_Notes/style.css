@@ -1,0 +1,631 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ==============================
+   CSS VARIABLES
+================================= */
+
+:root {
+    --background: #f2f2f0;
+    --white: #ffffff;
+    --black: #191919;
+    --muted: #777777;
+
+    --emergency: #ff5656;
+    --important: #ff9f43;
+    --urgent: #a78bfa;
+    --no-rush: #34c997;
+
+    --modal-bg: #1b1b1e;
+    --input-bg: #28282c;
+    --input-border: #3b3b40;
+
+    --card-radius: 28px;
+    --transition: 0.25s ease;
+}
+
+
+/* ==============================
+   GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--black);
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    transition: var(--transition);
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+button:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==============================
+   MAIN WORKSPACE
+================================= */
+
+.workspace {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(16px, 4vw, 45px);
+    padding: 40px 18px 75px;
+}
+
+
+/* ==============================
+   LEFT ACTION RAIL
+================================= */
+
+.action-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.icon-btn {
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1.5px solid #d4d4d4;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--black);
+
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.icon-btn:hover {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+}
+
+#add-note {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+    font-size: 28px;
+}
+
+#add-note:hover {
+    background: #393939;
+    transform: rotate(90deg);
+}
+
+
+/* ==============================
+   CARD STACK
+================================= */
+
+#stack {
+    position: relative;
+    isolation: isolate;
+
+    width: min(360px, 100%);
+    min-width: 0;
+    min-height: 340px;
+}
+
+.card {
+    width: 100%;
+    min-height: 340px;
+    padding: 30px;
+
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: var(--card-radius);
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.08),
+        0 3px 8px rgba(0, 0, 0, 0.03);
+
+    transform-origin: bottom center;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* First Card - Front */
+
+.card:nth-child(1) {
+    position: relative;
+    z-index: 3;
+    transform: translateY(0) scale(1);
+}
+
+
+/* Second Card - Middle */
+
+.card:nth-child(2) {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    background: #e1e1e1;
+    transform: translateY(16px) scale(0.94);
+    pointer-events: none;
+}
+
+
+/* Third Card - Back */
+
+.card:nth-child(3) {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: #cecece;
+    transform: translateY(32px) scale(0.88);
+    pointer-events: none;
+}
+
+
+/* Hide content of background cards */
+
+.card:nth-child(2) > *,
+.card:nth-child(3) > * {
+    visibility: hidden;
+}
+
+
+/* Hide cards after the third one */
+
+.card:nth-child(n + 4) {
+    display: none;
+}
+
+
+/* ==============================
+   CARD CONTENT
+================================= */
+
+.avatar {
+    width: 76px;
+    height: 76px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    background: #e5e5e5;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+
+    margin-bottom: 22px;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    margin-bottom: 30px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+
+    font-size: 14px;
+}
+
+.info-row span {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.info-row p {
+    font-weight: 600;
+    text-align: right;
+}
+
+
+/* ==============================
+   CALL AND MESSAGE BUTTONS
+================================= */
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: auto;
+}
+
+.call-btn,
+.message-btn {
+    padding: 12px 24px;
+    border-radius: 50px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.call-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: var(--black);
+    color: var(--white);
+}
+
+.call-btn:hover {
+    background: #383838;
+}
+
+.message-btn {
+    background: #f0f0f0;
+    color: var(--black);
+}
+
+.message-btn:hover {
+    background: #e2e2e2;
+}
+
+
+/* ==============================
+   PRIORITY COLORS
+================================= */
+
+.emergency {
+    --priority-color: var(--emergency);
+}
+
+.important {
+    --priority-color: var(--important);
+}
+
+.urgent {
+    --priority-color: var(--urgent);
+}
+
+.no-rush {
+    --priority-color: var(--no-rush);
+}
+
+
+/* ==============================
+   RIGHT PRIORITY DOTS
+================================= */
+
+.priority-dots {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.dot {
+    width: 20px;
+    height: 20px;
+
+    background: var(--priority-color);
+    border-radius: 50%;
+}
+
+.dot:hover {
+    transform: scale(1.25);
+}
+
+.dot.active {
+    outline: 2px solid var(--priority-color);
+    outline-offset: 5px;
+}
+
+
+/* ==============================
+   MODAL OVERLAY
+================================= */
+
+#form-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* ==============================
+   NEW CALL FORM
+================================= */
+
+#call-form {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90dvh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: var(--modal-bg);
+    color: var(--white);
+
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+}
+
+#form-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+
+    margin-bottom: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 18px;
+}
+
+.form-group label,
+.category-group legend {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e4e4e7;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+
+    background: var(--input-bg);
+    color: var(--white);
+
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+
+    font-size: 14px;
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.form-group input::placeholder {
+    color: #8d8d96;
+}
+
+.form-group input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+
+/* ==============================
+   CATEGORY SELECTION
+================================= */
+
+.category-group {
+    border: none;
+    min-width: 0;
+
+    margin-bottom: 25px;
+}
+
+.category-group legend {
+    margin-bottom: 12px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category {
+    position: relative;
+    cursor: pointer;
+}
+
+.category input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.category span {
+    display: inline-block;
+
+    padding: 8px 13px;
+
+    border: 1px solid var(--priority-color);
+    border-radius: 50px;
+
+    color: var(--priority-color);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.category:hover span {
+    background: color-mix(
+        in srgb,
+        var(--priority-color) 15%,
+        transparent
+    );
+}
+
+
+/* Selected Category */
+
+.category input:checked + span {
+    background: var(--priority-color);
+    color: #111111;
+}
+
+.category input:focus-visible + span {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   FORM ACTION BUTTONS
+================================= */
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-actions button {
+    width: 100%;
+    padding: 14px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#create-note {
+    background: var(--white);
+    color: var(--black);
+}
+
+#create-note:hover {
+    background: #dedede;
+}
+
+#close-form {
+    background: rgba(255, 86, 86, 0.1);
+    color: #ff7777;
+    border: 1px solid rgba(255, 86, 86, 0.25);
+}
+
+#close-form:hover {
+    background: rgba(255, 86, 86, 0.2);
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 520px) {
+
+    .workspace {
+        gap: 14px;
+        padding-inline: 14px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    #add-note {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 22px 18px;
+        border-radius: 22px;
+    }
+
+    .avatar {
+        width: 65px;
+        height: 65px;
+    }
+
+    .card h3 {
+        font-size: 21px;
+    }
+
+    .info-row {
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .card-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .call-btn,
+    .message-btn {
+        padding: 11px 16px;
+        font-size: 13px;
+    }
+
+    .dot {
+        width: 15px;
+        height: 15px;
+    }
+
+    #call-form {
+        padding: 24px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none;
+    }
+}

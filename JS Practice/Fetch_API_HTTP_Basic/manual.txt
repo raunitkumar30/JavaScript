@@ -1,0 +1,230 @@
+:::::::Thing to study:::::::
+
+* Fetch API: GET, POST basics
+* Headers, status codes, JSON parsing
+* Form submission via fetch
+* Error handling with response.ok and try-catch
+* Basic REST principles
+
+
+
+
+
+
+
+
+# JavaScript Fetch API
+
+## 1. Fetch API
+
+- Fetch API is used to make HTTP requests to a server.
+- It is used to send and receive data.
+- It returns a Promise.
+- Common methods: GET, POST, PUT, PATCH and DELETE.
+
+**Basic Syntax:**
+
+```javascript
+fetch("https://jsonplaceholder.typicode.com/posts")
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.log(error));
+```
+
+## 2. GET Request
+
+- GET is used to retrieve data from a server.
+
+**Example:**
+
+```javascript
+fetch("https://jsonplaceholder.typicode.com/posts")
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.log(error));
+```
+
+## 3. POST Request
+
+- POST is used to send new data to a server.
+- Data is generally sent in JSON format.
+
+**Example:**
+
+```javascript
+fetch("https://jsonplaceholder.typicode.com/posts", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        title: "JavaScript",
+        body: "Learning Fetch API",
+        userId: 1
+    })
+})
+.then(response => response.json())
+.then(data => console.log(data))
+.catch(error => console.log(error));
+```
+
+## 4. Headers, Status Codes and JSON Parsing
+
+### Headers
+- Headers provide additional information about a request or response.
+- Content-Type tells the server the format of the data being sent.
+
+```javascript
+headers: {
+    "Content-Type": "application/json"
+}
+```
+
+### Status Codes
+
+Status codes indicate the result of an HTTP request.
+
+| Code | Meaning |
+|---|---|
+| 200 | OK |
+| 201 | Created |
+| 204 | No Content |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 500 | Internal Server Error |
+
+### JSON Parsing
+
+- JSON stands for JavaScript Object Notation.
+- `response.json()` converts a JSON response into a JavaScript value.
+- `JSON.stringify()` converts a JavaScript value into a JSON string.
+
+**Example:**
+
+```javascript
+fetch("https://jsonplaceholder.typicode.com/posts/1")
+    .then(response => response.json())
+    .then(data => console.log(data.title));
+```
+
+## 5. Form Submission Using Fetch
+
+Fetch API can submit form data without reloading the page.
+
+**HTML:**
+
+```html
+<form id="myForm">
+    <input type="text" id="name" placeholder="Enter name">
+    <button type="submit">Submit</button>
+</form>
+```
+
+**JavaScript:**
+
+```javascript
+document.getElementById("myForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/posts", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name: name })
+        });
+
+        let data = await response.json();
+        console.log(data);
+
+    } catch (error) {
+        console.log("Error:", error);
+    }
+});
+```
+
+## 6. Error Handling with response.ok and try-catch
+
+- `response.ok` returns true for HTTP status codes between 200 and 299.
+- `try` contains code that may cause an error.
+- `catch` handles errors.
+- Fetch does not automatically reject a Promise for HTTP errors like 404 or 500. Check `response.ok`.
+
+**Example:**
+
+```javascript
+async function getData() {
+    try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/posts");
+
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        let data = await response.json();
+        console.log(data);
+
+    } catch (error) {
+        console.log("Error:", error.message);
+    }
+}
+
+getData();
+```
+
+## 7. Basic REST Principles
+
+REST stands for Representational State Transfer.
+
+It is an architectural style used to design web APIs.
+
+### Main Principles
+
+1. Client-Server: Client and server work independently.
+2. Stateless: Each request contains the information needed to process it.
+3. Uniform Interface: APIs follow a consistent way of accessing resources.
+4. Cacheable: Responses can be cached when allowed.
+5. Layered System: Communication can happen through multiple layers.
+
+### Common REST HTTP Methods
+
+| Method | Purpose |
+|---|---|
+| GET | Retrieve data |
+| POST | Create new data |
+| PUT | Replace existing data |
+| PATCH | Update part of data |
+| DELETE | Delete data |
+
+**Example REST URLs:**
+
+```text
+GET     /users
+GET     /users/1
+POST    /users
+PUT     /users/1
+PATCH   /users/1
+DELETE  /users/1
+```
+
+## Quick Revision
+
+| Term | Meaning |
+|---|---|
+| Fetch API | Makes HTTP requests |
+| GET | Retrieves data |
+| POST | Sends new data |
+| Headers | Extra request/response information |
+| Status Code | Indicates request result |
+| response.json() | Parses JSON response |
+| JSON.stringify() | Converts JS data to JSON string |
+| response.ok | Checks HTTP success status |
+| try-catch | Handles errors |
+| REST | Architectural style for web APIs |
+
+**Important:** Fetch API returns a Promise. Always check `response.ok` to handle HTTP errors properly.

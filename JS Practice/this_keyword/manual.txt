@@ -1,0 +1,252 @@
+:::::::Thing to study:::::::
+
+
+//this in global scope(refer window), function(refer window), method(refer object), event handler(refers to the person means element on which event listeners is applied ...confusion), class   
+//Arrow functions and lexical this   
+//Manual binding: bind, call, apply   
+
+//this keyword special keyword hai, kyuki jaise ki baaki saare keyword ki value ya unka nature same rehta hai this ki value ya nature badal jaata hai is baat se ki aap usey kaha youse kar rahe ho
+
+----------this ki value-------------
+//global - window
+//function - window
+//method with es5 fnc - object
+//method with es6 arrow fnc - window
+//es5 function inside es5 method - window
+//arrow function inside es5 method - object
+//event handler - element
+//class - blank object
+
+
+
+
+# JavaScript — `this` Keyword
+
+## 1. What is `this`?
+
+- `this` refers to the current execution context's `this` value.
+- Regular functions determine `this` based on how they are called.
+- Arrow functions inherit `this` from their surrounding lexical scope.
+
+## 2. `this` in Global Scope
+
+- Browser (classic script): `window`
+- Node.js (CommonJS): `module.exports`
+- ES Modules: `undefined`
+
+```js
+console.log(this);
+```
+
+## 3. `this` Inside a Regular Function
+
+- Non-strict mode: Global object.
+- Strict mode: `undefined`.
+
+```js
+function show() {
+    console.log(this);
+}
+
+show(); // Global object in non-strict mode
+```
+
+```js
+"use strict";
+
+function show() {
+    console.log(this);
+}
+
+show(); // undefined
+```
+
+## 4. `this` Inside an Object Method
+
+- Refers to the object through which the method is called.
+
+```js
+const user = {
+    name: "Raunit",
+
+    greet() {
+        console.log(this.name);
+    }
+};
+
+user.greet(); // Raunit
+```
+
+### Losing `this` Context
+
+When a method is extracted from an object, it loses its original calling context.
+
+```js
+const fn = user.greet;
+fn(); // Usually undefined or TypeError in strict mode
+```
+
+## 5. `this` Inside a Class
+
+- Refers to the newly created object inside a constructor.
+- Refers to the calling instance inside an instance method.
+
+```js
+class User {
+    constructor(name) {
+        this.name = name;
+    }
+
+    greet() {
+        console.log(this.name);
+    }
+}
+
+const u = new User("Raunit");
+u.greet(); // Raunit
+```
+
+## 6. `this` Inside Event Listeners
+
+A regular function used with `addEventListener()` receives the attached element as `this`.
+
+```js
+button.addEventListener("click", function (e) {
+    console.log(this);            // button
+    console.log(e.currentTarget); // button
+    console.log(e.target);
+});
+```
+
+- `this`: Element to which the listener is attached.
+- `event.currentTarget`: Element handling the event.
+- `event.target`: Element that originally triggered the event.
+
+## 7. Arrow Functions and Lexical `this`
+
+- Arrow functions do not have their own `this`.
+- They inherit `this` from their surrounding lexical scope.
+- Their `this` cannot be changed using `call()`, `apply()` or `bind()`.
+
+```js
+const user = {
+    name: "Raunit",
+
+    greet() {
+        const show = () => {
+            console.log(this.name);
+        };
+
+        show();
+    }
+};
+
+user.greet(); // Raunit
+```
+
+## 8. Why Arrow Functions Are Unsuitable as Object Methods
+
+```js
+const user = {
+    name: "Raunit",
+
+    greet: () => {
+        console.log(this.name);
+    }
+};
+
+user.greet(); // Usually undefined
+```
+
+**Reason:**
+
+- Object literals do not create their own `this` scope.
+- The arrow function inherits `this` from the surrounding scope.
+- It does not receive `user` as its `this`.
+- Arrow functions do not lose `this`; they never create their own `this` binding.
+
+**Solution:** Use regular functions for object methods that require access to the calling object.
+
+## 9. Arrow Functions Inside Event Listeners
+
+```js
+button.addEventListener("click", (e) => {
+    console.log(this);            // Lexical this
+    console.log(e.currentTarget); // button
+});
+```
+
+Use `event.currentTarget` to access the attached element instead of `this`.
+
+## 10. Manual Binding: `call()`, `apply()` and `bind()`
+
+These methods explicitly set `this` for regular functions.
+
+```js
+const user = { name: "Raunit" };
+
+function greet(city, age) {
+    console.log(this.name, city, age);
+}
+```
+
+### call()
+
+- Executes the function immediately.
+- Accepts arguments individually.
+
+```js
+greet.call(user, "Delhi", 21);
+
+// Raunit Delhi 21
+```
+
+### apply()
+
+- Executes the function immediately.
+- Accepts arguments as an array or array-like object.
+
+```js
+greet.apply(user, ["Delhi", 21]);
+
+// Raunit Delhi 21
+```
+
+### bind()
+
+- Returns a new function with a fixed `this`.
+- Does not execute the function immediately.
+- Useful for preserving context in callbacks.
+
+```js
+const fn = greet.bind(user, "Delhi", 21);
+
+fn(); // Raunit Delhi 21
+```
+
+## 11. Difference Between call(), apply() and bind()
+
+| Feature | call() | apply() | bind() |
+|---|---|---|---|
+| Manual binding | Yes | Yes | Yes |
+| Immediate execution | Yes | Yes | No |
+| Arguments | Individual | Array-like | Individual |
+| Returns | Function result | Function result | New function |
+
+## 12. Quick Revision Table
+
+| Context | Value of `this` |
+|---|---|
+| Browser global scope (classic script) | `window` |
+| Node.js top-level (CommonJS) | `module.exports` |
+| ES Modules top-level | `undefined` |
+| Regular function (non-strict) | Global object |
+| Regular function (strict) | `undefined` |
+| Object method | Calling object |
+| Class instance method | Calling instance |
+| Constructor with `new` | Newly created object |
+| Regular event listener | `event.currentTarget` |
+| Arrow function | Surrounding lexical `this` |
+| Manual binding | Explicitly provided value |
+
+> **Key Takeaway:** Regular functions have dynamic `this` binding, whereas arrow functions have lexical `this` binding.

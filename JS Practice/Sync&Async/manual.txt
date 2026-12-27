@@ -1,0 +1,292 @@
+:::::::Thing to study:::::::
+
+//Synchronous vs asynchronous JS
+//Callback pattern and callback hell
+//Promises: resolve, reject, then, catch
+//async/await syntax, error handling with try-catch
+//Chaining async operations
+
+
+// koi bhi code js mein line by line chalega aur ye natural pattern bhi hota hai ki code line by line chale, but kabhi kabaar aise cases aate hai life mein jagha par aapka code wait krta hai and utni der mein agla code chal jaata hai
+
+// sync async
+// aisa code jo line by line chale hota hai sync code
+// aisa code jo jab chalne ke liye ready ho jaaye tab chale wo hai async
+
+// ek function ko agar aap ek aur function bhej de rahe ho parameter mein, to wo parameter waala fnc kehlaata hai callback
+
+// promises
+
+// aap ek promise banaate ho jo ki do states mein se ek state me jaa sakta hai and wo yaa to resolve hoga ya to reject hoga ab wo kya hoga ye to waqt bataayega par humein dono ke litye code likhna padta hai
+
+
+
+
+# JavaScript Asynchronous Programming
+
+## 1. Synchronous JavaScript
+
+Executes code line by line. Each statement waits for the previous statement to finish.
+
+```javascript
+console.log("Start");
+console.log("Middle");
+console.log("End");
+```
+
+**Output:**
+```text
+Start
+Middle
+End
+```
+
+## 2. Asynchronous JavaScript
+
+Allows other code to execute while waiting for an asynchronous task to complete.
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Hello");
+}, 2000);
+
+console.log("End");
+```
+
+**Output:**
+```text
+Start
+End
+Hello
+```
+
+## 3. Callback Pattern
+
+A callback is a function passed as an argument to another function and executed later.
+
+```javascript
+function greet(name, callback) {
+    console.log("Hello " + name);
+    callback();
+}
+
+function message() {
+    console.log("Welcome!");
+}
+
+greet("Rahul", message);
+```
+
+**Output:**
+```text
+Hello Rahul
+Welcome!
+```
+
+### Callback Hell
+
+Callback hell occurs when callbacks are nested inside other callbacks. It makes code difficult to read and maintain.
+
+```javascript
+setTimeout(() => {
+    console.log("Step 1");
+
+    setTimeout(() => {
+        console.log("Step 2");
+
+        setTimeout(() => {
+            console.log("Step 3");
+        }, 1000);
+
+    }, 1000);
+
+}, 1000);
+```
+
+## 4. Promises
+
+A Promise is an object that represents the eventual success or failure of an asynchronous operation.
+
+A JavaScript Promise is always in one of three states:
+Pending — Initial state; the async operation is still in progress and has neither resolved nor rejected yet.
+
+Fulfilled (resolved) — The operation completed successfully and produced a value, triggering .then() (or resuming await).
+
+Rejected — The operation failed with a reason/error, triggering .catch() (or throwing into try...catch with await).
+
+Once a promise moves from pending to either fulfilled or rejected, it is settled and its state cannot change again.
+
+**Promise States:**
+1. Pending – Initial state.
+2. Fulfilled – Operation successful.
+3. Rejected – Operation failed.
+
+### resolve() and reject()
+
+- resolve() – Marks the Promise as successful.
+- reject() – Marks the Promise as failed.
+
+```javascript
+let promise = new Promise((resolve, reject) => {
+    let success = true;
+
+    if (success) {
+        resolve("Task completed!");
+    } else {
+        reject("Task failed!");
+    }
+});
+```
+
+### then() and catch()
+
+- then() – Handles successful results.
+- catch() – Handles rejected Promises or errors.
+
+```javascript
+promise
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+```
+
+**Output:**
+```text
+Task completed!
+```
+
+## 5. Async/Await
+
+- async – Declares an asynchronous function that returns a Promise.
+- await – Waits for a Promise to settle and returns its result or throws its error.
+
+**Example:**
+
+```javascript
+function getData() {
+    return new Promise(resolve => {
+        setTimeout(() => {
+            resolve("Data received!");
+        }, 2000);
+    });
+}
+
+async function showData() {
+    let result = await getData();
+    console.log(result);
+}
+
+showData();
+```
+
+**Output:**
+```text
+Data received!
+```
+
+## 6. Error Handling with try-catch
+
+- try – Contains code that may produce an error.
+- catch – Handles the error.
+
+**Example:**
+
+```javascript
+async function getData() {
+    try {
+        let result = await Promise.reject("Something went wrong");
+        console.log(result);
+    }
+    catch (error) {
+        console.log("Error:", error);
+    }
+}
+
+getData();
+```
+
+**Output:**
+```text
+Error: Something went wrong
+```
+
+## 7. Chaining Async Operations
+
+Chaining means executing multiple asynchronous operations one after another.
+
+### Using Promises
+
+```javascript
+Promise.resolve(10)
+    .then(num => {
+        console.log(num);
+        return num * 2;
+    })
+    .then(result => {
+        console.log(result);
+        return result + 5;
+    })
+    .then(final => {
+        console.log(final);
+    })
+    .catch(error => console.log(error));
+```
+
+**Output:**
+```text
+10
+20
+25
+```
+
+### Using Async/Await
+
+```javascript
+function firstTask() {
+    return Promise.resolve(10);
+}
+
+function secondTask(num) {
+    return Promise.resolve(num * 2);
+}
+
+async function execute() {
+    try {
+        let data = await firstTask();
+        let result = await secondTask(data);
+
+        console.log(data);
+        console.log(result);
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+execute();
+```
+
+**Output:**
+```text
+10
+20
+```
+
+## Quick Revision
+
+| Concept | Meaning |
+|---|---|
+| Synchronous | Executes line by line |
+| Asynchronous | Executes without blocking |
+| Callback | Function passed to another function |
+| Callback Hell | Nested callbacks |
+| Promise | Handles asynchronous operations |
+| resolve() | Promise success |
+| reject() | Promise failure |
+| then() | Handles success |
+| catch() | Handles errors |
+| async | Declares async function |
+| await | Waits for Promise settlement |
+| try-catch | Handles errors |
+| Chaining | Executes operations sequentially |

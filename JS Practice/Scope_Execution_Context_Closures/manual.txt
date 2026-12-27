@@ -1,0 +1,1093 @@
+:::::::Thing to study:::::::
+
+//Variable Scope: global, block, functional   
+//Execution context: memory creation & execution phase   
+//Lexical scope vs dynamic scope   
+//Closure definition and how variables are preserved   
+//Use cases: private counters, encapsulation
+
+========================================================
+             JAVASCRIPT: SCOPE AND CLOSURES
+========================================================
+
+1. VARIABLE SCOPE
+========================================================
+
+Scope determines where a variable can be accessed within
+a JavaScript program.
+
+JavaScript has three main types of scope:
+
+    1. Global Scope
+    2. Function Scope
+    3. Block Scope
+
+
+1.1 GLOBAL SCOPE
+--------------------------------------------------------
+
+- A variable declared outside functions and blocks is
+  generally accessible throughout its scope.
+- Global variables can be accessed inside functions.
+- Excessive use of global variables can cause naming
+  conflicts and unintended modifications.
+
+Example:
+
+    let name = "Raunit";
+
+    function display() {
+        console.log(name);
+    }
+
+    display();
+    console.log(name);
+
+Output:
+
+    Raunit
+    Raunit
+
+Note:
+- In traditional browser scripts, top-level variables
+  have global scope.
+- In JavaScript modules, top-level variables have
+  module scope.
+
+
+1.2 FUNCTION SCOPE
+--------------------------------------------------------
+
+- Variables declared inside a function cannot be
+  directly accessed outside that function.
+- var is function-scoped.
+- let and const declared in the function body are also
+  inaccessible outside the function.
+- Function parameters are local to the function.
+
+Example:
+
+    function display() {
+        var a = 10;
+        let b = 20;
+        const c = 30;
+
+        console.log(a, b, c);
+    }
+
+    display();
+    console.log(a);
+
+Output:
+
+    10 20 30
+    ReferenceError: a is not defined
+
+
+1.3 BLOCK SCOPE
+--------------------------------------------------------
+
+- A block is a group of statements enclosed within {}.
+- let and const are block-scoped.
+- var is not block-scoped.
+- Blocks commonly appear in if statements and loops.
+
+Example:
+
+    if (true) {
+        var a = 10;
+        let b = 20;
+        const c = 30;
+    }
+
+    console.log(a);
+    console.log(b);
+
+Output:
+
+    10
+    ReferenceError: b is not defined
+
+
+1.4 COMPARISON: VAR, LET AND CONST
+--------------------------------------------------------
+
+Property          var         let         const
+--------------------------------------------------------
+Function Scope    Yes         Yes*        Yes*
+Block Scope       No          Yes         Yes
+Redeclaration     Yes         No          No
+Reassignment      Yes         Yes         No
+Hoisting          Yes         Yes         Yes
+Initial Value     undefined   TDZ         TDZ
+--------------------------------------------------------
+
+* let and const respect the block in which they are
+  declared, including a function body.
+
+TDZ: Temporal Dead Zone
+
+- TDZ is the period between entering a scope and the
+  initialization of a let or const variable.
+- Accessing the variable during this period results
+  in a ReferenceError.
+
+
+1.5 VARIABLE SHADOWING
+--------------------------------------------------------
+
+Variable shadowing occurs when an inner scope declares
+a variable with the same name as an outer variable.
+
+Example:
+
+    let x = 10;
+
+    function display() {
+        let x = 20;
+        console.log(x);
+    }
+
+    display();
+    console.log(x);
+
+Output:
+
+    20
+    10
+
+The inner variable shadows the outer variable.
+
+
+========================================================
+2. EXECUTION CONTEXT
+========================================================
+
+An execution context is the environment in which
+JavaScript code is evaluated and executed.
+
+It contains information about:
+
+- Variables and functions
+- Lexical environment
+- References to outer environments
+- The value of this, where applicable
+
+Main types of execution context:
+
+    1. Global Execution Context (GEC)
+    2. Function Execution Context (FEC)
+    3. Eval Execution Context
+
+
+2.1 GLOBAL EXECUTION CONTEXT
+--------------------------------------------------------
+
+- Created when a JavaScript script starts executing.
+- Provides the environment for top-level code.
+- It is placed at the bottom of the call stack.
+
+
+2.2 FUNCTION EXECUTION CONTEXT
+--------------------------------------------------------
+
+- A new function execution context is created whenever
+  a function is invoked.
+- Each invocation has its own local variables and
+  parameters.
+- It is pushed onto the call stack.
+- After the function completes, its execution context
+  is removed from the call stack.
+
+
+2.3 PHASES OF EXECUTION CONTEXT
+--------------------------------------------------------
+
+For understanding JavaScript execution, we can divide
+it into two conceptual phases:
+
+    1. Memory Creation Phase
+    2. Code Execution Phase
+
+
+A. MEMORY CREATION PHASE
+
+- Memory is prepared for variables and functions.
+- var variables are initialized with undefined.
+- let and const bindings are created but remain
+  uninitialized until their declarations execute.
+- Function declarations are initialized with their
+  function objects.
+
+Example:
+
+    var a = 10;
+
+    function add(x, y) {
+        return x + y;
+    }
+
+    var result = add(5, 3);
+
+During memory creation:
+
+    a       : undefined
+    add     : function definition
+    result  : undefined
+
+
+B. CODE EXECUTION PHASE
+
+- JavaScript evaluates statements in execution order.
+- Variables receive their assigned values.
+- Function calls create new execution contexts.
+
+During execution:
+
+    a = 10
+
+    add(5, 3):
+        x = 5
+        y = 3
+        return 8
+
+    result = 8
+
+Note:
+The two-phase model is a simplified explanation of
+JavaScript's declaration instantiation and evaluation.
+
+
+2.4 EXECUTION CONTEXT AND HOISTING
+--------------------------------------------------------
+
+Hoisting describes how declarations are processed
+before their corresponding statements are executed.
+
+Example 1:
+
+    console.log(a);
+    var a = 10;
+
+Output:
+
+    undefined
+
+Example 2:
+
+    console.log(b);
+    let b = 20;
+
+Output:
+
+    ReferenceError
+
+Example 3:
+
+    greet();
+
+    function greet() {
+        console.log("Hello");
+    }
+
+Output:
+
+    Hello
+
+Function declarations can generally be invoked before
+their position in the source code.
+
+
+2.5 CALL STACK
+--------------------------------------------------------
+
+The call stack manages execution contexts using the
+LIFO principle (Last In, First Out).
+
+Example:
+
+    function first() {
+        second();
+    }
+
+    function second() {
+        console.log("Hello");
+    }
+
+    first();
+
+Call stack when second() is executing:
+
+    +--------------------------+
+    | second()                 |
+    +--------------------------+
+    | first()                  |
+    +--------------------------+
+    | Global Execution Context |
+    +--------------------------+
+
+Execution order:
+
+    1. Global context is created.
+    2. first() is pushed onto the stack.
+    3. second() is pushed onto the stack.
+    4. second() completes and is removed.
+    5. first() completes and is removed.
+    6. Global execution completes.
+
+
+========================================================
+3. LEXICAL SCOPE VS DYNAMIC SCOPE
+========================================================
+
+3.1 LEXICAL SCOPE (STATIC SCOPE)
+--------------------------------------------------------
+
+JavaScript follows lexical scoping.
+
+- The scope of a variable is determined by where it
+  is declared in the source code.
+- A function can access variables from the scope
+  in which it was defined.
+- The location from which a function is called does
+  not determine its lexical scope.
+- Inner functions can access outer variables, but
+  outer functions cannot directly access variables
+  declared inside inner functions.
+
+Example:
+
+    let x = 10;
+
+    function outer() {
+        let y = 20;
+
+        function inner() {
+            let z = 30;
+
+            console.log(x);
+            console.log(y);
+            console.log(z);
+        }
+
+        inner();
+    }
+
+    outer();
+
+Output:
+
+    10
+    20
+    30
+
+
+3.2 SCOPE CHAIN
+--------------------------------------------------------
+
+The scope chain is the mechanism through which
+JavaScript searches for a variable in surrounding
+lexical environments.
+
+Using the previous example:
+
+    inner() scope
+        z = 30
+        |
+        v
+    outer() scope
+        y = 20
+        |
+        v
+    Global scope
+        x = 10
+        |
+        v
+    null
+
+Variable searching process:
+
+    1. Search the current scope.
+    2. If not found, search the outer lexical scope.
+    3. Continue until the outermost scope is reached.
+    4. If not found, throw a ReferenceError.
+
+
+3.3 DYNAMIC SCOPE
+--------------------------------------------------------
+
+In dynamic scoping, variables would be resolved based
+on the calling sequence of functions at runtime instead
+of where the functions were defined.
+
+JavaScript does not use dynamic scope for variable
+resolution.
+
+Example:
+
+    let x = 10;
+
+    function print() {
+        console.log(x);
+    }
+
+    function caller() {
+        let x = 20;
+        print();
+    }
+
+    caller();
+
+Actual JavaScript output:
+
+    10
+
+Hypothetical dynamic scope output:
+
+    20
+
+Explanation:
+
+- print() was defined in the global scope.
+- Therefore, it accesses the global x = 10.
+- It does not access caller()'s local x = 20.
+
+
+3.4 LEXICAL VS DYNAMIC SCOPE
+--------------------------------------------------------
+
+Lexical Scope:
+- Based on where a function is defined.
+- Determined by the lexical structure of the code.
+- Used by JavaScript.
+- Enables predictable variable resolution and closures.
+
+Dynamic Scope:
+- Based on where a function is called.
+- Depends on the runtime call sequence.
+- Not used by JavaScript for variable resolution.
+
+Important:
+The runtime binding of "this" in regular JavaScript
+functions should not be confused with dynamic scoping.
+
+
+========================================================
+4. CLOSURES
+========================================================
+
+4.1 DEFINITION
+--------------------------------------------------------
+
+A closure is the combination of a function and
+references to its surrounding lexical environment.
+
+A closure allows a function to access variables from
+its outer scope even after the outer function has
+finished executing.
+
+Closures are created when functions are created, not
+only when functions are returned.
+
+
+4.2 BASIC EXAMPLE
+--------------------------------------------------------
+
+    function outer() {
+        let count = 0;
+
+        function inner() {
+            count++;
+            console.log(count);
+        }
+
+        return inner;
+    }
+
+    const counter = outer();
+
+    counter();
+    counter();
+    counter();
+
+Output:
+
+    1
+    2
+    3
+
+
+4.3 HOW CLOSURES WORK
+--------------------------------------------------------
+
+Step 1:
+outer() is called and a new function execution context
+is created.
+
+Step 2:
+The variable count is initialized with 0.
+
+Step 3:
+The inner function is created with a reference to
+outer()'s lexical environment.
+
+Step 4:
+outer() returns the inner function.
+
+Step 5:
+The outer function's execution context is removed
+from the call stack.
+
+Step 6:
+The returned inner function still has access to count
+through its lexical environment.
+
+Step 7:
+Every call to counter() accesses and modifies the
+same count variable.
+
+
+4.4 HOW VARIABLES ARE PRESERVED
+--------------------------------------------------------
+
+Normally, local variables can become eligible for
+garbage collection after a function finishes executing.
+
+However, when a reachable closure references an outer
+variable, the necessary lexical environment remains
+accessible.
+
+    counter
+       |
+       v
+    inner function
+       |
+       v
+    Outer lexical environment
+       count = 3
+
+Important:
+
+- Closures preserve access to variable bindings.
+- They do not simply store a snapshot of values.
+- Changes to the captured variable can be observed
+  by functions sharing the same binding.
+- When the closure and its captured environment are
+  no longer reachable, they can become eligible for
+  garbage collection.
+
+
+4.5 INDEPENDENT CLOSURES
+--------------------------------------------------------
+
+Each invocation of an outer function creates a new
+lexical environment.
+
+Example:
+
+    function createCounter() {
+        let count = 0;
+
+        return function () {
+            return ++count;
+        };
+    }
+
+    const counter1 = createCounter();
+    const counter2 = createCounter();
+
+    console.log(counter1());
+    console.log(counter1());
+    console.log(counter2());
+    console.log(counter1());
+
+Output:
+
+    1
+    2
+    1
+    3
+
+Explanation:
+
+counter1 and counter2 have independent count variables.
+
+    counter1 --> Environment 1 --> count = 3
+    counter2 --> Environment 2 --> count = 1
+
+
+========================================================
+5. USE CASES OF CLOSURES
+========================================================
+
+5.1 PRIVATE COUNTERS
+--------------------------------------------------------
+
+Closures can be used to maintain private state that
+cannot be directly accessed from outside.
+
+Example:
+
+    function createCounter() {
+        let count = 0;
+
+        return {
+            increment: function () {
+                return ++count;
+            },
+
+            decrement: function () {
+                return --count;
+            },
+
+            getCount: function () {
+                return count;
+            }
+        };
+    }
+
+    const counter = createCounter();
+
+    console.log(counter.increment());
+    console.log(counter.increment());
+    console.log(counter.decrement());
+    console.log(counter.getCount());
+    console.log(counter.count);
+
+Output:
+
+    1
+    2
+    1
+    1
+    undefined
+
+The count variable can only be accessed or modified
+through the exposed methods.
+
+
+5.2 ENCAPSULATION
+--------------------------------------------------------
+
+Encapsulation means hiding internal implementation
+details and exposing only the necessary functionality.
+
+Example:
+
+    function createAccount(initialBalance) {
+        let balance = initialBalance;
+
+        return {
+            deposit(amount) {
+                if (amount > 0) {
+                    balance += amount;
+                }
+            },
+
+            withdraw(amount) {
+                if (amount > 0 && amount <= balance) {
+                    balance -= amount;
+                }
+            },
+
+            getBalance() {
+                return balance;
+            }
+        };
+    }
+
+    const account = createAccount(1000);
+
+    account.deposit(500);
+    account.withdraw(200);
+
+    console.log(account.getBalance());
+    console.log(account.balance);
+
+Output:
+
+    1300
+    undefined
+
+Benefits:
+
+- Data hiding
+- Controlled access to internal state
+- Prevents accidental direct modification
+- Better code organization
+- Separation of implementation and interface
+
+
+5.3 FUNCTION FACTORIES
+--------------------------------------------------------
+
+A function factory is a function that creates and
+returns another function with customized behavior.
+
+Example:
+
+    function multiplier(x) {
+        return function (y) {
+            return x * y;
+        };
+    }
+
+    const double = multiplier(2);
+    const triple = multiplier(3);
+
+    console.log(double(5));
+    console.log(triple(5));
+
+Output:
+
+    10
+    15
+
+
+5.4 EVENT LISTENERS
+--------------------------------------------------------
+
+Closures allow event handlers to remember variables
+from their surrounding scope.
+
+Example:
+
+    function setupButton() {
+        let clicks = 0;
+
+        const button = document.querySelector("button");
+
+        button.addEventListener("click", function () {
+            clicks++;
+            console.log(clicks);
+        });
+    }
+
+    setupButton();
+
+Every click updates the same clicks variable, even
+after setupButton() has finished executing.
+
+Note:
+This example requires a browser with a button element.
+
+
+5.5 MEMOIZATION
+--------------------------------------------------------
+
+Closures can preserve cached results to avoid
+repeating expensive calculations.
+
+Example:
+
+    function memoize(fn) {
+        const cache = new Map();
+
+        return function (n) {
+            if (cache.has(n)) {
+                return cache.get(n);
+            }
+
+            const result = fn(n);
+            cache.set(n, result);
+
+            return result;
+        };
+    }
+
+    const square = memoize(function (n) {
+        console.log("Calculating...");
+        return n * n;
+    });
+
+    console.log(square(5));
+    console.log(square(5));
+
+Output:
+
+    Calculating...
+    25
+    25
+
+The second call retrieves the result from the cache.
+
+
+========================================================
+6. PRACTICAL EXAMPLE: RUVIBE MUSIC APPLICATION
+========================================================
+
+Suppose we want to manage the volume of a music player
+without exposing its internal state directly.
+
+    function createVolumeController() {
+        let volume = 50;
+
+        return {
+            increase() {
+                volume = Math.min(volume + 10, 100);
+                return volume;
+            },
+
+            decrease() {
+                volume = Math.max(volume - 10, 0);
+                return volume;
+            },
+
+            mute() {
+                volume = 0;
+            },
+
+            getVolume() {
+                return volume;
+            }
+        };
+    }
+
+    const player = createVolumeController();
+
+    console.log(player.increase());
+    console.log(player.decrease());
+
+    player.mute();
+
+    console.log(player.getVolume());
+
+Output:
+
+    60
+    50
+    0
+
+Concepts used:
+
+- Function scope
+- Lexical scope
+- Closures
+- Private variables
+- Encapsulation
+- Persistent state
+- Controlled modification
+
+This example manages volume state. In an actual music
+player, the state must also be synchronized with the
+HTML Audio element or the React player state.
+
+Other applications of closures in RuVibe:
+
+- Maintaining playback queue state.
+- Caching song metadata and search results.
+- Implementing debounced search.
+- Managing event handlers.
+- Creating reusable API request functions.
+- Implementing React hooks.
+- Maintaining private player configuration.
+
+
+========================================================
+7. COMMON CLOSURE PROBLEMS
+========================================================
+
+7.1 CLOSURES WITH VAR IN LOOPS
+--------------------------------------------------------
+
+Example:
+
+    for (var i = 0; i < 3; i++) {
+        setTimeout(function () {
+            console.log(i);
+        }, 1000);
+    }
+
+Output:
+
+    3
+    3
+    3
+
+Reason:
+
+- var does not create a new binding for every iteration.
+- All callbacks reference the same i variable.
+- When callbacks execute, the loop has completed and
+  i has become 3.
+
+Solution:
+
+    for (let i = 0; i < 3; i++) {
+        setTimeout(function () {
+            console.log(i);
+        }, 1000);
+    }
+
+Output:
+
+    0
+    1
+    2
+
+Reason:
+
+- let creates a separate binding for each iteration.
+- Each callback captures its corresponding binding.
+
+
+7.2 MEMORY RETENTION
+--------------------------------------------------------
+
+Closures can keep variables and objects reachable
+longer than expected.
+
+Problems may occur when:
+
+- Unnecessary large objects are captured.
+- Event listeners are not removed when no longer needed.
+- Timers are not cleared.
+- Caches continue growing without limits.
+
+Solutions:
+
+- Remove unused event listeners.
+- Clear unnecessary timers.
+- Limit cache sizes.
+- Avoid retaining unnecessary references.
+
+
+7.3 STALE CLOSURES IN REACT
+--------------------------------------------------------
+
+A stale closure occurs when a function continues
+referencing values from an earlier render.
+
+Example:
+
+    setCount(count + 1);
+
+When an asynchronous callback uses an older captured
+count value, the update may not behave as expected.
+
+For updates based on previous state, prefer:
+
+    setCount(prev => prev + 1);
+
+This calculates the next state using the latest
+pending state.
+
+This is particularly useful in RuVibe for playback
+timers, queue updates and asynchronous event handlers.
+
+
+========================================================
+8. IMPORTANT INTERVIEW QUESTIONS
+========================================================
+
+Q1. What is scope in JavaScript?
+
+Ans:
+Scope determines the accessibility of variables and
+functions within a program.
+
+
+Q2. What is an execution context?
+
+Ans:
+An execution context is the environment in which
+JavaScript code is evaluated and executed.
+
+
+Q3. Is JavaScript lexically or dynamically scoped?
+
+Ans:
+JavaScript is lexically scoped. Variable resolution
+depends on where functions and variables are declared.
+
+
+Q4. What is a closure?
+
+Ans:
+A closure is a function combined with references to
+its surrounding lexical environment, allowing access
+to outer variables even after the outer function
+has completed execution.
+
+
+Q5. Does a closure store variables or their values?
+
+Ans:
+A closure preserves access to variable bindings,
+not simply copies of their values.
+
+
+Q6. Can multiple functions share a closure environment?
+
+Ans:
+Yes. Multiple functions created within the same
+outer invocation can access the same captured
+variables.
+
+
+Q7. Are closures created only when a function returns
+another function?
+
+Ans:
+No. Closures are created whenever functions are
+created. Returning an inner function is simply a
+common way to demonstrate their behavior.
+
+
+Q8. What are the advantages of closures?
+
+Ans:
+- Data privacy
+- Encapsulation
+- Persistent state
+- Function factories
+- Memoization
+- Event handling
+- Callbacks
+
+
+Q9. What are the disadvantages of closures?
+
+Ans:
+- Potential unnecessary memory retention
+- Stale values in asynchronous callbacks
+- Increased debugging complexity when overused
+
+
+========================================================
+9. QUICK REVISION
+========================================================
+
+Scope:
+Where a variable can be accessed.
+
+Execution Context:
+The environment in which code is executed.
+
+Memory Creation Phase:
+Preparation and initialization of declarations.
+
+Execution Phase:
+Evaluation of statements and expressions.
+
+Lexical Scope:
+Variable resolution based on where code is defined.
+
+Scope Chain:
+Searching surrounding lexical environments for
+variable bindings.
+
+Closure:
+A function with access to its surrounding lexical
+environment.
+
+Encapsulation:
+Hiding internal state and providing controlled access.
+
+Call Stack:
+A LIFO structure that manages execution contexts.
+
+Garbage Collection:
+Automatic reclamation of unreachable memory.
+
+========================================================

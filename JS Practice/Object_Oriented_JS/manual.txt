@@ -1,0 +1,885 @@
+:::::::Thing to study:::::::
+
+//Constructor functions and prototypes
+//new keyword behavior
+//ES6 Classes: constructor, methods, extends, super  
+//Prototypal inheritance vs classical inheritance   
+//Encapsulation (private fields using #)   
+
+// humein seekhna factories banaana, matlab ki aap ek baar bluepruint bana do ki har object kaisa dikhega and hum log naye naye objects with different values bana paayege, yahi upar upar se poora kaam hai OOPS mein
+
+//prototype---agar tumhaara constructor function koi field apne prototype par attach karle to us constructor se banne waale sabhi new instances yaani ki objects, ke paas wo field automatically chali jaati hai
+
+// clasical inheritance - java cpp
+// classes banana and unhe extend krdena
+
+// inheritance - class -> class
+
+// prototypal inheritance - obejct -> object
+// ek object hai aap chaaho to uski saari props/methods ko inherit kara dete ho dusre object mei.
+
+
+
+
+# JavaScript — Object-Oriented Programming (OOP)
+
+## 1. Constructor Functions and Prototypes
+
+### Constructor Function
+
+A constructor function is a regular function used to create and initialize multiple objects with a similar structure.
+
+- Constructor function names conventionally start with a capital letter.
+- The `new` keyword is used to create an instance.
+- `this` refers to the newly created object when invoked using `new`.
+- Each instance has its own instance properties.
+
+```javascript
+function Student(name, age) {
+    this.name = name;
+    this.age = age;
+}
+
+const s1 = new Student("Raunit", 21);
+const s2 = new Student("Rahul", 22);
+
+console.log(s1.name); // Raunit
+console.log(s2.age);  // 22
+```
+
+### Problem with Methods Inside Constructor Functions
+
+```javascript
+function Student(name) {
+    this.name = name;
+
+    this.greet = function () {
+        console.log(`Hello ${this.name}`);
+    };
+}
+
+const s1 = new Student("Raunit");
+const s2 = new Student("Rahul");
+
+console.log(s1.greet === s2.greet); // false
+```
+
+Every instance gets a separate copy of the function, resulting in unnecessary memory consumption.
+
+### Prototype
+
+A prototype is an object from which another object can inherit properties and methods.
+
+Methods defined on a constructor's prototype are shared among its instances.
+
+```javascript
+function Student(name) {
+    this.name = name;
+}
+
+Student.prototype.greet = function () {
+    console.log(`Hello ${this.name}`);
+};
+
+const s1 = new Student("Raunit");
+const s2 = new Student("Rahul");
+
+s1.greet(); // Hello Raunit
+s2.greet(); // Hello Rahul
+
+console.log(s1.greet === s2.greet); // true
+```
+
+### Advantages of Prototypes
+
+- Memory efficiency.
+- Reusability of methods.
+- Supports inheritance.
+- Allows shared behavior to be added dynamically.
+
+### prototype vs __proto__
+
+| Feature | prototype | __proto__ |
+|---|---|---|
+| Associated with | Constructor functions/classes | Objects through an inherited accessor |
+| Purpose | Defines the prototype of future instances | Accesses an object's internal prototype |
+| Usage | Student.prototype | s1.__proto__ |
+| Recommended | Yes | Prefer Object.getPrototypeOf() |
+
+```javascript
+console.log(
+    Object.getPrototypeOf(s1) === Student.prototype
+); // true
+
+console.log(s1.hasOwnProperty("name"));  // true
+console.log(s1.hasOwnProperty("greet")); // false
+```
+
+### Prototype Chain
+
+When accessing a property or method, JavaScript searches:
+
+1. The object itself.
+2. The object's prototype.
+3. The prototype's prototype.
+4. Continues until the property is found or null is reached.
+
+```text
+s1
+ |
+Student.prototype
+ |
+Object.prototype
+ |
+null
+```
+
+```javascript
+console.log(s1.toString());
+```
+
+The `toString()` method is inherited from `Object.prototype`.
+
+If a property does not exist anywhere in the prototype chain, JavaScript returns `undefined`.
+
+---
+
+## 2. new Keyword Behavior
+
+The `new` keyword creates an instance of a constructor function or class.
+
+```javascript
+function User(name) {
+    this.name = name;
+}
+
+const user = new User("Raunit");
+```
+
+### Internal Working of new
+
+When `new User("Raunit")` executes:
+
+1. A new object is created.
+2. Its internal prototype is linked to `User.prototype`.
+3. The constructor executes with `this` referring to the new object.
+4. The newly created object is returned unless the constructor explicitly returns another object.
+
+### Simplified Implementation
+
+For ordinary constructor functions:
+
+```javascript
+function myNew(Constructor, ...args) {
+    const obj = Object.create(Constructor.prototype);
+
+    const result = Constructor.apply(obj, args);
+
+    if (
+        result !== null &&
+        (typeof result === "object" ||
+         typeof result === "function")
+    ) {
+        return result;
+    }
+
+    return obj;
+}
+
+const user = myNew(User, "Raunit");
+
+console.log(user.name); // Raunit
+```
+
+This is a simplified demonstration, not a complete replacement for `new`. It does not support ES6 class constructors.
+
+### Constructor Return Behavior
+
+If a constructor returns a primitive value, it is ignored.
+
+```javascript
+function A() {
+    this.value = 10;
+    return 100;
+}
+
+console.log(new A()); // A { value: 10 }
+```
+
+If a constructor explicitly returns an object, that object is returned instead.
+
+```javascript
+function B() {
+    this.value = 10;
+    return { value: 100 };
+}
+
+console.log(new B()); // { value: 100 }
+```
+
+### Calling Without new
+
+```javascript
+"use strict";
+
+function User(name) {
+    this.name = name;
+}
+
+User("Raunit"); // TypeError
+```
+
+Without `new`, `this` does not automatically refer to a newly created object.
+
+ES6 class constructors cannot be invoked without `new`.
+
+### Important Points
+
+- `new` establishes the prototype relationship.
+- `new` binds `this` to a newly created object.
+- Arrow functions cannot be used as constructors.
+- Constructors do not need an explicit return statement.
+
+---
+
+## 3. ES6 Classes
+
+ES6 classes provide a cleaner syntax for creating objects and implementing inheritance.
+
+JavaScript classes are built on top of its prototype-based inheritance mechanism, with additional rules and features.
+
+### Class Syntax
+
+```javascript
+class Student {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    greet() {
+        console.log(`Hello ${this.name}`);
+    }
+}
+
+const s1 = new Student("Raunit", 21);
+
+s1.greet(); // Hello Raunit
+```
+
+### Constructor
+
+- A special method used to initialize an instance.
+- Automatically called when an object is created using `new`.
+- A class can contain only one constructor.
+- JavaScript provides a default constructor if none is defined.
+
+### Instance Properties and Methods
+
+```javascript
+class Student {
+    constructor(name) {
+        this.name = name;
+    }
+
+    greet() {
+        return `Hello ${this.name}`;
+    }
+}
+
+const s1 = new Student("Raunit");
+const s2 = new Student("Rahul");
+
+console.log(s1.greet === s2.greet); // true
+
+console.log(
+    Object.getPrototypeOf(s1) === Student.prototype
+); // true
+```
+
+Regular class methods are stored on the class prototype and shared among instances.
+
+### Static Methods and Properties
+
+Static members belong to the class itself rather than its instances.
+
+```javascript
+class Calculator {
+    static PI = 3.14159;
+
+    static add(a, b) {
+        return a + b;
+    }
+}
+
+console.log(Calculator.add(10, 20)); // 30
+console.log(Calculator.PI);         // 3.14159
+
+const calc = new Calculator();
+
+console.log(calc.add); // undefined
+```
+
+Static methods are useful for utility functions that do not depend on a particular instance.
+
+### extends Keyword
+
+The `extends` keyword allows a child class to inherit properties and methods from a parent class.
+
+```javascript
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+
+    introduce() {
+        console.log(`My name is ${this.name}`);
+    }
+}
+
+class Student extends Person {
+    constructor(name, branch) {
+        super(name);
+        this.branch = branch;
+    }
+
+    study() {
+        console.log(`Studying ${this.branch}`);
+    }
+}
+
+const s1 = new Student("Raunit", "IT");
+
+s1.introduce(); // My name is Raunit
+s1.study();     // Studying IT
+```
+
+### super Keyword
+
+The `super` keyword is used to:
+
+1. Invoke the parent class constructor.
+2. Access parent class methods.
+
+In a derived class constructor, `super()` must be called before accessing `this`.
+
+```javascript
+class Animal {
+    speak() {
+        console.log("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    speak() {
+        super.speak();
+        console.log("Dog barks");
+    }
+}
+
+const dog = new Dog();
+
+dog.speak();
+```
+
+Output:
+
+```text
+Animal makes a sound
+Dog barks
+```
+
+### Method Overriding
+
+When a child class defines a method with the same name as a parent class method, it overrides the inherited method.
+
+```javascript
+class Animal {
+    speak() {
+        console.log("Animal speaks");
+    }
+}
+
+class Dog extends Animal {
+    speak() {
+        console.log("Dog barks");
+    }
+}
+
+const dog = new Dog();
+
+dog.speak(); // Dog barks
+```
+
+### instanceof Operator
+
+Checks whether a constructor's prototype exists in an object's prototype chain under normal behavior.
+
+```javascript
+console.log(dog instanceof Dog);    // true
+console.log(dog instanceof Animal); // true
+console.log(dog instanceof Object); // true
+```
+
+### Constructor Functions vs ES6 Classes
+
+| Feature | Constructor Function | ES6 Class |
+|---|---|---|
+| Syntax | Traditional function | class keyword |
+| Initialization | Function body | constructor() |
+| Shared methods | Explicitly use prototype | Automatically placed on prototype |
+| Inheritance | Manual prototype linking | extends and super |
+| Private fields | Closures, WeakMap, etc. | # private fields |
+| Strict mode | Not enforced automatically | Always enabled |
+| Without new | Can be called | TypeError |
+| Before declaration | Function declarations are hoisted | TDZ applies |
+
+---
+
+## 4. Prototypal Inheritance vs Classical Inheritance
+
+### Prototypal Inheritance
+
+Objects inherit directly from other objects through prototype links.
+
+JavaScript fundamentally follows prototypal inheritance.
+
+### Using Object.create()
+
+```javascript
+const person = {
+    greet() {
+        console.log(`Hello ${this.name}`);
+    }
+};
+
+const student = Object.create(person);
+
+student.name = "Raunit";
+
+student.greet(); // Hello Raunit
+
+console.log(
+    Object.getPrototypeOf(student) === person
+); // true
+```
+
+`Object.create()` creates a new object with the specified object as its prototype.
+
+### Inheritance Using Constructor Functions
+
+```javascript
+function Person(name) {
+    this.name = name;
+}
+
+Person.prototype.greet = function () {
+    console.log(`Hello ${this.name}`);
+};
+
+function Student(name, branch) {
+    Person.call(this, name);
+    this.branch = branch;
+}
+
+Student.prototype = Object.create(Person.prototype);
+Student.prototype.constructor = Student;
+
+const s1 = new Student("Raunit", "IT");
+
+s1.greet(); // Hello Raunit
+```
+
+Important:
+
+- `Person.call(this, name)` initializes parent instance properties.
+- `Object.create(Person.prototype)` establishes method inheritance.
+- Restoring `Student.prototype.constructor` maintains the correct constructor reference.
+
+### Classical Inheritance
+
+In classical inheritance, classes define the structure and behavior of objects. Child classes inherit from parent classes.
+
+Languages such as Java and C++ primarily support class-based inheritance.
+
+```javascript
+class Parent {
+    greet() {
+        console.log("Hello from Parent");
+    }
+}
+
+class Child extends Parent {}
+
+const child = new Child();
+
+child.greet(); // Hello from Parent
+```
+
+JavaScript provides class-like syntax, but the underlying inheritance remains prototype-based.
+
+### Prototype Chain with Classes
+
+```text
+child instance
+      |
+Child.prototype
+      |
+Parent.prototype
+      |
+Object.prototype
+      |
+null
+```
+
+```javascript
+console.log(
+    Object.getPrototypeOf(Child.prototype) === Parent.prototype
+); // true
+```
+
+### Comparison
+
+| Feature | Prototypal | Classical |
+|---|---|---|
+| Inheritance | Object-based delegation | Class-based inheritance |
+| Foundation | Objects and prototypes | Classes |
+| Method lookup | Prototype chain | Class hierarchy |
+| Flexibility | Prototype objects can be modified dynamically | Generally class-defined structure |
+| Examples | JavaScript | Java, C++ |
+| JavaScript ES6 classes | Uses prototypal inheritance internally | Provides class-like syntax |
+
+---
+
+## 5. Encapsulation — Private Fields Using #
+
+Encapsulation is the process of combining data and methods into a single unit while restricting direct access to internal implementation details.
+
+### Advantages
+
+- Data protection.
+- Controlled access to properties.
+- Prevents unintended external modification.
+- Improves maintainability.
+- Hides implementation details.
+
+### Private Fields
+
+JavaScript supports truly private class fields using the `#` prefix.
+
+```javascript
+class BankAccount {
+    #balance = 0;
+
+    constructor(initialBalance) {
+        if (Number.isFinite(initialBalance) && initialBalance >= 0) {
+            this.#balance = initialBalance;
+        }
+    }
+
+    deposit(amount) {
+        if (Number.isFinite(amount) && amount > 0) {
+            this.#balance += amount;
+        }
+    }
+
+    withdraw(amount) {
+        if (
+            Number.isFinite(amount) &&
+            amount > 0 &&
+            amount <= this.#balance
+        ) {
+            this.#balance -= amount;
+        }
+    }
+
+    getBalance() {
+        return this.#balance;
+    }
+}
+
+const account = new BankAccount(1000);
+
+account.deposit(500);
+account.withdraw(200);
+
+console.log(account.getBalance()); // 1300
+```
+
+Accessing a private field outside the class results in a syntax error.
+
+```javascript
+console.log(account.#balance); // SyntaxError
+```
+
+### Public vs Private Fields
+
+```javascript
+class User {
+    name = "Raunit";
+    #password = "secret";
+
+    checkPassword(password) {
+        return this.#password === password;
+    }
+}
+
+const user = new User();
+
+console.log(user.name); // Raunit
+
+console.log(user.checkPassword("secret")); // true
+```
+
+| Public Field | Private Field |
+|---|---|
+| Declared normally | Declared using # |
+| Accessible outside class | Accessible within declaring class |
+| Can be directly modified | Cannot be directly modified externally |
+| Inherited access | Accessible to child classes | Not directly accessible to child classes |
+
+Note: Private fields are not a substitute for password hashing or server-side security.
+
+### Private Methods
+
+Methods can also be private.
+
+```javascript
+class User {
+    #validatePassword(password) {
+        return password.length >= 8;
+    }
+
+    register(password) {
+        return this.#validatePassword(password);
+    }
+}
+
+const user = new User();
+
+console.log(user.register("abc"));      // false
+console.log(user.register("abc12345")); // true
+```
+
+### Getters and Setters
+
+Getters and setters provide controlled access to object properties.
+
+- `get`: Executes when reading a property.
+- `set`: Executes when assigning a property.
+
+```javascript
+class Student {
+    #age = 0;
+
+    get age() {
+        return this.#age;
+    }
+
+    set age(value) {
+        if (Number.isFinite(value) && value >= 0) {
+            this.#age = value;
+        }
+    }
+}
+
+const s1 = new Student();
+
+s1.age = 21;
+console.log(s1.age); // 21
+
+s1.age = -10;
+console.log(s1.age); // 21
+```
+
+Getters and setters are accessed like properties, not regular methods.
+
+### Underscore (_) vs Private (#)
+
+```javascript
+class Example {
+    _value = 10;
+    #secret = 20;
+}
+
+const obj = new Example();
+
+console.log(obj._value); // 10
+```
+
+- `_value` is only a naming convention.
+- `#secret` is enforced as private by JavaScript.
+- Child classes cannot directly access private fields declared by their parent.
+
+---
+
+## 6. Practical Example — RuVibe Music Player
+
+```javascript
+class MusicPlayer {
+    #volume = 50;
+    #currentTrack = null;
+    #isPlaying = false;
+
+    constructor(username) {
+        this.username = username;
+    }
+
+    play(track) {
+        this.#currentTrack = track;
+        this.#isPlaying = true;
+        console.log(`Playing: ${track}`);
+    }
+
+    pause() {
+        this.#isPlaying = false;
+    }
+
+    get volume() {
+        return this.#volume;
+    }
+
+    set volume(value) {
+        if (Number.isFinite(value) && value >= 0 && value <= 100) {
+            this.#volume = value;
+        }
+    }
+
+    getStatus() {
+        return {
+            track: this.#currentTrack,
+            volume: this.#volume,
+            isPlaying: this.#isPlaying
+        };
+    }
+}
+
+class EnhancedMusicPlayer extends MusicPlayer {
+    play(track) {
+        super.play(track);
+        console.log("Enhanced player enabled");
+    }
+}
+
+const player = new EnhancedMusicPlayer("Raunit");
+
+player.play("My Audio Track");
+player.volume = 80;
+
+console.log(player.getStatus());
+```
+
+Output:
+
+```text
+Playing: My Audio Track
+Enhanced player enabled
+
+{
+    track: "My Audio Track",
+    volume: 80,
+    isPlaying: true
+}
+```
+
+Concepts implemented:
+
+- Class and object creation.
+- Constructor.
+- Instance methods.
+- Inheritance using extends.
+- Parent method access using super.
+- Method overriding.
+- Encapsulation using private fields.
+- Getters and setters.
+- Shared prototype methods.
+
+This example demonstrates player state management, not actual audio playback.
+
+---
+
+## 7. Quick Revision — Interview Questions
+
+### Q1. Is JavaScript class-based or prototype-based?
+
+JavaScript is prototype-based. ES6 classes provide class-like syntax over its existing prototype-based inheritance mechanism.
+
+### Q2. Where are regular class methods stored?
+
+On the class prototype, allowing instances to share the same methods.
+
+### Q3. Where are instance properties stored?
+
+On individual instances.
+
+### Q4. What happens when the new keyword is used?
+
+An object is created, its prototype is linked, the constructor executes with the correct `this`, and an appropriate object is returned.
+
+### Q5. Can arrow functions be constructors?
+
+No. Arrow functions do not have the internal constructor capability required by `new`.
+
+### Q6. What is the difference between Object.create() and new?
+
+Object.create() creates an object with a specified prototype without executing a constructor.
+
+The new keyword creates an instance and invokes a constructor.
+
+### Q7. Why must super() be called before this?
+
+In a derived class, super() initializes the instance that this refers to.
+
+### Q8. Can a class have multiple constructors?
+
+No. JavaScript does not support constructor overloading through multiple constructor declarations. Default parameters or conditional logic can be used instead.
+
+### Q9. Can child classes access parent private fields?
+
+No. Private fields can only be accessed directly within the class that declares them.
+
+### Q10. What happens when a property exists on both an object and its prototype?
+
+The object's own property takes precedence. This is called property shadowing.
+
+### Q11. Are classes hoisted?
+
+Class declarations create bindings before execution, but those bindings remain in the Temporal Dead Zone until the class declaration is evaluated.
+
+### Q12. What is the difference between static and instance methods?
+
+Static methods belong to the class itself, while instance methods are accessed through instances.
+
+---
+
+## 8. Quick Cheat Sheet
+
+| Syntax | Purpose |
+|---|---|
+| function User() {} | Constructor function |
+| new User() | Creates an instance |
+| User.prototype | Shared prototype object |
+| Object.getPrototypeOf(obj) | Access object's prototype |
+| Object.create(proto) | Creates object with specified prototype |
+| class User {} | Defines a class |
+| constructor() | Initializes an instance |
+| extends | Inherits from a parent class |
+| super() | Invokes parent constructor |
+| super.method() | Accesses parent method |
+| static | Declares class-level members |
+| #field | Declares private field |
+| get | Getter method |
+| set | Setter method |
+| instanceof | Checks prototype relationship |
+| Object.hasOwn(obj, key) | Checks own property |
+| key in obj | Checks own or inherited property |
+
+### Key Takeaways
+
+- JavaScript objects inherit through prototype chains.
+- Constructor functions and classes create reusable object structures.
+- Prototypes allow instances to share methods efficiently.
+- ES6 classes do not replace JavaScript's prototype-based inheritance.
+- extends and super simplify inheritance.
+- Private fields enforce encapsulation.
+- Getters and setters provide controlled property access.

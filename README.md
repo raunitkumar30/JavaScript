@@ -44,3 +44,10 @@ Open any of these HTML files directly in a browser. Open the browser's developer
 - [Toaster Notification](JS%20Practice/Scope_Execution_Context_Closures/index.html) uses a closure (`createToaster(config)`) so each instance manages its own positioned container, theme, and auto-dismiss timer without overlapping.
 - [Call Remainder Notes](JS%20Practice/Project_Part_2/Call_Remainder_Notes/index.html) is a stacked-card call reminder app with modal form validation, circular card navigation, priority filtering, and `localStorage` persistence.
 - [User Cards (`this` keyword)](JS%20Practice/this_keyword/index.html) uses a `userManager` object with `.bind(this)` and arrow functions to add, render, and remove user cards dynamically.
+
+## Interview prep
+
+- [Interview Overview](Interview/README.md) & [Question Bank](Interview/Questions.md)
+- [Concepts](Interview/Concepts/) — 29 deep-dive guides covering scope, hoisting, coercion, closures, prototypes, the event loop, browser APIs, and more.
+- [Coding Questions](Interview/Coding/) — output-based and coding problems across scope, functions/`this`, arrays, objects/classes, and async JavaScript.
+- [Examples](Interview/Examples/) — runnable JS snippets and solutions (debounce, throttle, deep merge, closures, event loop order, etc.).

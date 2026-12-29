@@ -51,3 +51,20 @@ Open any of these HTML files directly in a browser. Open the browser's developer
 - [Concepts](Interview/Concepts/) — 29 deep-dive guides covering scope, hoisting, coercion, closures, prototypes, the event loop, browser APIs, and more.
 - [Coding Questions](Interview/Coding/) — output-based and coding problems across scope, functions/`this`, arrays, objects/classes, and async JavaScript.
 - [Examples](Interview/Examples/) — runnable JS snippets and solutions (debounce, throttle, deep merge, closures, event loop order, etc.).
+
+## Advanced JavaScript
+
+Structured notes covering 34 core and advanced topics across 10 folders:
+
+| Module | Topics |
+| --- | --- |
+| [JavaScript Internals](Advanced_JS/JavaScript%20Internals/README.md) | JS Engine & Runtime, Execution Context, Call Stack |
+| [Scope and Hoisting](Advanced_JS/Scope%20and%20Hoisting/README.md) | Scope, Lexical Scope & Scope Chain, Hoisting, Temporal Dead Zone (TDZ) |
+| [Objects and Modern JavaScript](Advanced_JS/Objects%20and%20Modern%20JavaScript/README.md) | Primitives vs References, Shallow vs Deep Copy, `this`, Modern JS Syntax |
+| [Advanced Functions](Advanced_JS/Advanced%20Functions/README.md) | First-Class, Callbacks, Higher-Order Functions, Closures, Currying, Composition, IIFE |
+| [Asynchronous JavaScript](Advanced_JS/Asynchronous%20JavaScript/README.md) | Sync vs Async, Callback Hell, Promises, Chaining, Promise Methods, Promisification |
+| [Async/Await and Error Handling](Advanced_JS/Async%20Await%20and%20Error%20Handling/README.md) | `async`/`await`, Error Handling |
+| [Event Loop](Advanced_JS/Event%20Loop/README.md) | How Asynchronous JavaScript Actually Works |
+| [API Communication](Advanced_JS/API%20Communication/README.md) | JSON, Fetch API |
+| [Practical JavaScript](Advanced_JS/Practical%20JavaScript/README.md) | Regular Expressions, Debouncing, Throttling |
+| [Modules and Additional Concepts](Advanced_JS/Modules%20and%20Additional%20Concepts/README.md) | CommonJS vs ES Modules, Generator Functions |

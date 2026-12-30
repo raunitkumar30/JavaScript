@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-primary-color);
+  color: var(--text-primary-color);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  /* Background & surface colors */
+  --bg-primary-color: #0f1115;
+  --bg-fill-color: #e5e7eb;
+  --bg-food-color: #ef4444;
+  --bg-modal-color: rgba(15, 17, 21, 0.72);
+
+  /* Text & border colors */
+  --text-primary-color: #f3f4f6;
+  --border-primary-color: #2a2f3a;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 48px;
+
+  /* Border radius scale */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+}
+
+main,
+section {
+  width: 100%;
+  height: 100%;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2xl);
+  gap: var(--space-lg);
+}
+
+.infos {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.info {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border-primary-color);
+  border-radius: var(--radius-sm);
+}
+
+.board {
+  flex-grow: 1;
+  border: 1px solid var(--border-primary-color);
+  border-radius: var(--radius-xs);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+  grid-template-rows: repeat(auto-fill, minmax(30px, 1fr));
+}
+
+.block {
+  border: 1px solid var(--border-primary-color);
+}
+
+.fill {
+  background-color: var(--bg-fill-color);
+}
+
+/* ===== AI ADDED: Snake Head START ===== */
+.head {
+  position: relative;
+  background-color: #22c55e;
+}
+
+.head::before,
+.head::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #0f1115;
+}
+
+.head-right {
+  border-radius: 0 50% 50% 0;
+}
+.head-right::before { top: 6px; right: 6px; }
+.head-right::after  { bottom: 6px; right: 6px; }
+
+.head-left {
+  border-radius: 50% 0 0 50%;
+}
+.head-left::before { top: 6px; left: 6px; }
+.head-left::after  { bottom: 6px; left: 6px; }
+
+.head-up {
+  border-radius: 50% 50% 0 0;
+}
+.head-up::before { top: 6px; left: 6px; }
+.head-up::after  { top: 6px; right: 6px; }
+
+.head-down {
+  border-radius: 0 0 50% 50%;
+}
+.head-down::before { bottom: 6px; left: 6px; }
+.head-down::after  { bottom: 6px; right: 6px; }
+/* ===== AI ADDED: Snake Head END ===== */
+
+.food {
+  background-color: var(--bg-food-color);
+  border-radius: 50%;
+}
+
+
+.modal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-modal-color);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.start-game,
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.game-over {
+  display: none;
+}
+
+.btn {
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer; 
+  transition: transform 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
